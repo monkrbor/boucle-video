@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boucle Vidéo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Boucle Vidéo</h1>
+</header>
+
+<main>
+  <p>Répète un passage d'une vidéo YouTube en boucle et change sa vitesse de x0.25 à x8, directement sur youtube.com.</p>
+
+  <h2>Installer</h2>
+  <p><strong>Sur ordinateur :</strong> affiche la barre des favoris de ton navigateur, puis glisse ce bouton dedans.</p>
+  <p><a id="bookmarklet" class="bookmarklet" href="#">Boucle Vidéo</a></p>
+  <p><strong>Sur téléphone :</strong> copie le code, ajoute cette page à tes favoris, puis modifie ce favori : nomme-le « Boucle Vidéo » et remplace son adresse par le code copié.</p>
+  <p><button type="button" id="copy">Copier le code</button> <span id="status" role="status"></span></p>
+
+  <h2>Utiliser</h2>
+  <ol>
+    <li>Ouvre une vidéo sur youtube.com, dans le navigateur (pas dans l'app YouTube).</li>
+    <li>Clique sur le favori « Boucle Vidéo ». Sur Android, tape « Boucle Vidéo » dans la barre d'adresse et choisis le favori.</li>
+    <li>Un panneau apparaît en bas à droite. Un nouveau clic sur le favori le ferme.</li>
+  </ol>
+
+  <table>
+    <tr><th>Raccourci</th><th>Action</th></tr>
+    <tr><td>Ctrl+B</td><td>reculer de 5 s</td></tr>
+    <tr><td>Ctrl+L</td><td>boucle on/off</td></tr>
+    <tr><td>Ctrl+P</td><td>pause / lecture</td></tr>
+    <tr><td>Ctrl+U</td><td>accélérer</td></tr>
+    <tr><td>Ctrl+J</td><td>ralentir</td></tr>
+  </table>
+  <p>Pour supprimer A ou B, vide le champ. Sans A ni B, la boucle porte sur toute la vidéo. A, B et la vitesse sont retenus pour chaque vidéo, sur chaque appareil.</p>
+</main>
+
+<footer>Boucle Vidéo · <a href="tests.html">tests</a></footer>
+
+<script>
+// Le favori = logic.js + boucle.js, encodés dans une adresse « javascript: ».
+const link = document.getElementById('bookmarklet');
+const status = document.getElementById('status');
+let code = null;
+
+Promise.all(['logic.js', 'boucle.js'].map((f) => fetch(f).then((r) => {
+  if (!r.ok) throw new Error(f);
+  return r.text();
+})))
+  .then(([logic, boucle]) => {
+    code = 'javascript:' + encodeURIComponent('(() => {\n' + logic + '\n' + boucle + '\n})();');
+    link.href = code;
+  })
+  .catch(() => { status.textContent = 'Impossible de préparer le favori : ouvre cette page en ligne, pas comme fichier local.'; });
+
+link.addEventListener('click', (e) => {
+  e.preventDefault(); // un clic ici lancerait le panneau sur cette page
+  status.textContent = 'Glisse le bouton dans la barre des favoris au lieu de cliquer dessus.';
+});
+
+document.getElementById('copy').addEventListener('click', () => {
+  if (!code) return;
+  navigator.clipboard.writeText(code)
+    .then(() => { status.textContent = 'Code copié.'; })
+    .catch(() => { status.textContent = 'Copie impossible : fais un appui long sur le bouton « Boucle Vidéo » et copie le lien.'; });
+});
+</script>
+</body>
+</html>
