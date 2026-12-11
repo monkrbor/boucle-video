@@ -15,18 +15,38 @@
   <p>Répète un passage d'une vidéo YouTube en boucle et change sa vitesse de x0.25 à x8, directement sur youtube.com.</p>
 
   <h2>Installer</h2>
-  <p><strong>Sur ordinateur :</strong> affiche la barre des favoris de ton navigateur, puis glisse ce bouton dedans.</p>
-  <p><a id="bookmarklet" class="bookmarklet" href="#">Boucle Vidéo</a></p>
-  <p><strong>Sur téléphone :</strong> copie le code, ajoute cette page à tes favoris, puis modifie ce favori : nomme-le « Boucle Vidéo » et remplace son adresse par le code copié.</p>
-  <p><button type="button" id="copy">Copier le code</button> <span id="status" role="status"></span></p>
+
+  <section id="install-touch">
+    <h3>Sur tablette ou téléphone</h3>
+    <ol class="steps">
+      <li><button type="button" class="copy">Copier le code</button> <span class="status" role="status"></span>
+        <textarea class="code-fallback" readonly hidden aria-label="Code du favori"></textarea></li>
+      <li>Ajoute cette page aux favoris : touche l'étoile ☆ (dans la barre d'adresse ou dans le menu ⋮).</li>
+      <li>Ouvre les favoris (menu ⋮ → Favoris). Touche ⋮ à côté de « Boucle Vidéo », puis « Modifier ».</li>
+      <li>Nom : écris <code>boucle</code>. Adresse : efface tout, fais un appui long, puis « Coller ». L'adresse doit commencer par <code>javascript:</code>.</li>
+      <li>Reviens en arrière pour enregistrer.</li>
+    </ol>
+  </section>
+
+  <section id="install-desktop">
+    <h3>Sur ordinateur</h3>
+    <p>Affiche la barre des favoris (Ctrl+Maj+B), puis glisse ce bouton dedans.</p>
+    <p><a id="bookmarklet" class="bookmarklet" href="#">boucle</a></p>
+  </section>
 
   <h2>Utiliser</h2>
   <ol>
     <li>Ouvre une vidéo sur youtube.com, dans le navigateur (pas dans l'app YouTube).</li>
-    <li>Clique sur le favori « Boucle Vidéo ». Sur Android, tape « Boucle Vidéo » dans la barre d'adresse et choisis le favori.</li>
-    <li>Un panneau apparaît en bas à droite. Un nouveau clic sur le favori le ferme.</li>
+    <li>Lance le favori « boucle ».
+      <ul>
+        <li>Ordinateur : clique dessus dans la barre des favoris.</li>
+        <li>Android (Brave, Chrome) : touche la barre d'adresse, tape <code>boucle</code>, puis touche la suggestion avec l'étoile ☆. Ne touche pas Entrée : ça lancerait une recherche.</li>
+        <li>iPhone, iPad : ouvre les favoris et touche « boucle ».</li>
+      </ul></li>
+    <li>Un panneau apparaît en bas à droite. Relance le favori ou touche × pour le fermer.</li>
   </ol>
 
+  <p>Sur ordinateur, ces raccourcis marchent aussi :</p>
   <table>
     <tr><th>Raccourci</th><th>Action</th></tr>
     <tr><td>Ctrl+B</td><td>reculer de 5 s</td></tr>
@@ -35,7 +55,7 @@
     <tr><td>Ctrl+U</td><td>accélérer</td></tr>
     <tr><td>Ctrl+J</td><td>ralentir</td></tr>
   </table>
-  <p>Pour supprimer A ou B, vide le champ. Sans A ni B, la boucle porte sur toute la vidéo. A, B et la vitesse sont retenus pour chaque vidéo, sur chaque appareil.</p>
+  <p>Pour supprimer A ou B, vide le champ. Sans A ni B, la boucle porte sur toute la vidéo. A, B et la vitesse sont retenus pour chaque vidéo, dans chaque navigateur.</p>
 </main>
 
 <footer>Boucle Vidéo · <a href="tests.html">tests</a></footer>
@@ -43,10 +63,21 @@
 <script>
 // Le favori = logic.js + boucle.js, encodés dans une adresse « javascript: ».
 const link = document.getElementById('bookmarklet');
-const status = document.getElementById('status');
+const copyButton = document.querySelector('.copy');
+const status = document.querySelector('.status');
+const fallback = document.querySelector('.code-fallback');
 let code = null;
 
-Promise.all(['logic.js', 'boucle.js'].map((f) => fetch(f).then((r) => {
+// Écran tactile : les étapes pour tablette passent en premier.
+if (matchMedia('(pointer: coarse)').matches) {
+  const desktop = document.getElementById('install-desktop');
+  desktop.parentNode.insertBefore(document.getElementById('install-touch'), desktop);
+} else {
+  const touch = document.getElementById('install-touch');
+  touch.parentNode.insertBefore(document.getElementById('install-desktop'), touch);
+}
+
+Promise.all(['logic.js', 'boucle.js'].map((f) => fetch(f, { cache: 'no-cache' }).then((r) => {
   if (!r.ok) throw new Error(f);
   return r.text();
 })))
@@ -61,11 +92,21 @@ link.addEventListener('click', (e) => {
   status.textContent = 'Glisse le bouton dans la barre des favoris au lieu de cliquer dessus.';
 });
 
-document.getElementById('copy').addEventListener('click', () => {
+// Si le presse-papiers est refusé : le code s'affiche, tout sélectionné, pour une copie à la main.
+function showFallback() {
+  fallback.value = code;
+  fallback.hidden = false;
+  fallback.focus();
+  fallback.select();
+  status.textContent = 'Copie automatique refusée : fais un appui long dans le cadre, puis « Copier ».';
+}
+
+copyButton.addEventListener('click', () => {
   if (!code) return;
+  if (!navigator.clipboard) return showFallback();
   navigator.clipboard.writeText(code)
-    .then(() => { status.textContent = 'Code copié.'; })
-    .catch(() => { status.textContent = 'Copie impossible : fais un appui long sur le bouton « Boucle Vidéo » et copie le lien.'; });
+    .then(() => { status.textContent = 'Code copié ✓ Passe à l\'étape 2.'; })
+    .catch(showFallback);
 });
 </script>
 </body>

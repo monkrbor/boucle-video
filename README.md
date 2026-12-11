@@ -27,7 +27,8 @@ Il ne télécharge et ne copie aucune vidéo. Il modifie seulement la vitesse et
 ## Limites connues
 
 - Ne marche pas dans l'app YouTube, seulement sur youtube.com dans un navigateur.
-- Sur téléphone, l'installation se fait à la main (copier le code dans un favori). Sur Android, on lance le favori en tapant son nom dans la barre d'adresse.
+- Sur tablette et téléphone, l'installation se fait à la main (copier le code dans un favori). Sur Android, on lance le favori en tapant son nom (`boucle`) dans la barre d'adresse.
+- En plein écran, le panneau est caché : il faut sortir du plein écran pour s'en servir.
 - Le menu de vitesse de YouTube est ignoré tant que le panneau est ouvert : c'est le panneau qui décide. Pendant une pub, le panneau ne touche à rien.
 - Au-delà d'environ x4, les navigateurs coupent le son.
 - La boucle est vérifiée toutes les 50 ms : à x8, B peut être dépassé d'environ 0,4 s.

@@ -145,6 +145,11 @@ function startBoucle() {
       button('−', () => setSpeed(stepSpeed(state.speed, -1)), 'Ralentir'), speedOutput,
       button('+', () => setSpeed(stepSpeed(state.speed, 1)), 'Accélérer'),
     ]),
+    // Sur tablette il n'y a pas de Ctrl : ces deux actions ont aussi leur bouton.
+    el('div', { className: 'bv-row' }, [
+      button('−5 s', seekBack, 'Reculer de 5 secondes'),
+      button('⏯', togglePlay, 'Pause ou lecture'),
+    ]),
     notes,
     button('Insérer le temps', insertTime),
     el('p', { className: 'bv-hint', textContent: 'Ctrl+B −5 s · Ctrl+L boucle · Ctrl+P pause · Ctrl+U plus vite · Ctrl+J moins vite' }),
@@ -169,6 +174,11 @@ function startBoucle() {
     #boucle-panel textarea { width: 100%; resize: vertical; }
     #boucle-panel > button { justify-self: start; }
     #boucle-panel .bv-hint { color: #6b6b70; font-size: 12px; }
+    @media (pointer: coarse) {
+      #boucle-panel button { min-width: 44px; min-height: 44px; }
+      #boucle-panel .bv-time, #boucle-panel textarea { min-height: 44px; font-size: 16px; } /* 16px : évite le zoom auto au focus */
+      #boucle-panel .bv-hint { display: none; } /* pas de Ctrl sur écran tactile */
+    }
   ` });
 
   // --- Raccourcis -----------------------------------------------------------
