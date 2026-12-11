@@ -32,5 +32,5 @@ Il ne télécharge et ne copie aucune vidéo. Il modifie seulement la vitesse et
 - Le menu de vitesse de YouTube est ignoré tant que le panneau est ouvert : c'est le panneau qui décide. Pendant une pub, le panneau ne touche à rien.
 - Au-delà d'environ x4, les navigateurs coupent le son.
 - La boucle est vérifiée toutes les 50 ms : à x8, B peut être dépassé d'environ 0,4 s.
-- A, B et la vitesse sont retenus par vidéo dans le navigateur (localStorage de youtube.com). Ils ne sont pas synchronisés entre appareils, et les notes ne sont pas sauvegardées.
+- A, B, la vitesse et les notes sont retenus par vidéo dans le navigateur (localStorage de youtube.com). Ils ne sont pas synchronisés entre appareils.
 - Si YouTube change la structure de sa page, le favori peut cesser de marcher.

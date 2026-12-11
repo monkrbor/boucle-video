@@ -23,11 +23,13 @@ function stepSpeed(current, direction) {
 
 // Renvoie le temps où revenir (A), ou null s'il n'y a rien à faire.
 // Sans A : début de la vidéo. Sans B : fin de la vidéo.
+// Avant A (boucle activée plus tôt, recul de 5 s…) : retour à A aussi.
 function loopTarget(time, a, b, duration) {
   const start = a == null ? 0 : a;
   const end = Math.min(b == null ? duration : b, duration);
   if (!(end > start)) return null; // durée inconnue, ou A après B
-  return time >= end ? start : null;
+  // 0,25 s de marge : après un saut à A, le lecteur peut se poser juste avant.
+  return time >= end || time < start - 0.25 ? start : null;
 }
 
 // "mm:ss" ou "mm:ss.d" → secondes ; null si le texte est invalide.

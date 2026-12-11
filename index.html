@@ -19,7 +19,7 @@
   <section id="install-touch">
     <h3>Sur tablette ou téléphone</h3>
     <ol class="steps">
-      <li><button type="button" class="copy">Copier le code</button> <span class="status" role="status"></span>
+      <li><button type="button" class="copy" disabled>Copier le code</button> <span class="status" role="status"></span>
         <textarea class="code-fallback" readonly hidden aria-label="Code du favori"></textarea></li>
       <li>Ajoute cette page aux favoris : touche l'étoile ☆ (dans la barre d'adresse ou dans le menu ⋮).</li>
       <li>Ouvre les favoris (menu ⋮ → Favoris). Touche ⋮ à côté de « Boucle Vidéo », puis « Modifier ».</li>
@@ -55,7 +55,7 @@
     <tr><td>Ctrl+U</td><td>accélérer</td></tr>
     <tr><td>Ctrl+J</td><td>ralentir</td></tr>
   </table>
-  <p>Pour supprimer A ou B, vide le champ. Sans A ni B, la boucle porte sur toute la vidéo. A, B et la vitesse sont retenus pour chaque vidéo, dans chaque navigateur.</p>
+  <p>Pour supprimer A ou B, vide le champ. Sans A ni B, la boucle porte sur toute la vidéo. A, B, la vitesse et les notes sont retenus pour chaque vidéo, dans chaque navigateur.</p>
 </main>
 
 <footer>Boucle Vidéo · <a href="tests.html">tests</a></footer>
@@ -84,6 +84,7 @@ Promise.all(['logic.js', 'boucle.js'].map((f) => fetch(f, { cache: 'no-cache' })
   .then(([logic, boucle]) => {
     code = 'javascript:' + encodeURIComponent('(() => {\n' + logic + '\n' + boucle + '\n})();');
     link.href = code;
+    copyButton.disabled = false;
   })
   .catch(() => { status.textContent = 'Impossible de préparer le favori : ouvre cette page en ligne, pas comme fichier local.'; });
 

@@ -55,6 +55,12 @@ test('boucle sans A ni B : toute la vidéo', () => {
   eq(loopTarget(60, null, null, 60), 0);
 });
 
+test('boucle : avant A, retour à A', () => {
+  eq(loopTarget(1, 5, 10, 60), 5);
+  eq(loopTarget(4.9, 5, 10, 60), null); // marge de 0,25 s
+  eq(loopTarget(5, 5, 10, 60), null);
+});
+
 test('boucle avec A seul ou B seul', () => {
   eq(loopTarget(60, 20, null, 60), 20);
   eq(loopTarget(15, null, 15, 60), 0);

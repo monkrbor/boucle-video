@@ -7,7 +7,7 @@ else startBoucle();
 
 function startBoucle() {
   const BACK_SECONDS = 5;
-  const state = { id: null, a: null, b: null, speed: 1, loop: false };
+  const state = { id: null, a: null, b: null, speed: 1, loop: false, notes: '' };
   // Plusieurs <video> coexistent (aperçu au survol des miniatures, Shorts…) : on prend la plus grande à l'écran.
   const area = (v) => v.offsetWidth * v.offsetHeight;
   const video = () => [...document.querySelectorAll('video')].reduce((best, v) => (best && area(best) >= area(v) ? best : v), null);
@@ -24,7 +24,7 @@ function startBoucle() {
   function save() {
     if (!state.id) return;
     try {
-      localStorage.setItem('boucle:' + state.id, JSON.stringify({ a: state.a, b: state.b, speed: state.speed }));
+      localStorage.setItem('boucle:' + state.id, JSON.stringify({ a: state.a, b: state.b, speed: state.speed, notes: state.notes }));
     } catch {}
   }
 
@@ -37,6 +37,8 @@ function startBoucle() {
     state.a = time(saved.a);
     state.b = time(saved.b);
     state.speed = SPEEDS.includes(saved.speed) ? saved.speed : 1;
+    state.notes = typeof saved.notes === 'string' ? saved.notes : '';
+    notes.value = state.notes;
   }
 
   // --- Actions --------------------------------------------------------------
@@ -88,6 +90,8 @@ function startBoucle() {
       render();
     }
     const v = video();
+    const playLabel = !v || v.paused ? 'Lecture' : 'Pause';
+    if (playButton.textContent !== playLabel) playButton.textContent = playLabel;
     if (!v || !id || v.closest('.ad-showing')) return; // pendant une pub : on ne touche à rien
     // YouTube remet sa vitesse à chaque nouvelle vidéo ou pub : le panneau a le dernier mot.
     if (v.playbackRate !== state.speed) v.playbackRate = state.speed;
@@ -107,7 +111,9 @@ function startBoucle() {
   const timeB = el('input', { className: 'bv-time', placeholder: 'mm:ss', ariaLabel: 'Temps B (mm:ss)' });
   const loopButton = el('button', { type: 'button', onclick: toggleLoop });
   const speedOutput = el('output', { className: 'bv-speed' });
-  const notes = el('textarea', { rows: 5, ariaLabel: 'Notes', placeholder: 'Notes' });
+  const playButton = el('button', { type: 'button', textContent: 'Pause', onclick: togglePlay });
+  const notes = el('textarea', { rows: 5, ariaLabel: 'Notes', placeholder: 'Notes (gardées pour cette vidéo)' });
+  notes.oninput = () => { state.notes = notes.value; save(); };
 
   function render() {
     timeA.value = state.a == null ? '' : formatTime(state.a);
@@ -129,6 +135,7 @@ function startBoucle() {
 
   function insertTime() {
     notes.setRangeText('[' + formatTime(currentTime()) + '] ', notes.selectionStart, notes.selectionEnd, 'end');
+    notes.oninput();
     notes.focus();
   }
 
@@ -148,7 +155,7 @@ function startBoucle() {
     // Sur tablette il n'y a pas de Ctrl : ces deux actions ont aussi leur bouton.
     el('div', { className: 'bv-row' }, [
       button('−5 s', seekBack, 'Reculer de 5 secondes'),
-      button('⏯', togglePlay, 'Pause ou lecture'),
+      playButton,
     ]),
     notes,
     button('Insérer le temps', insertTime),
