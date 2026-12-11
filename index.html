@@ -21,10 +21,12 @@
     <ol class="steps">
       <li><button type="button" class="copy" disabled>Copier le code</button> <span class="status" role="status"></span>
         <textarea class="code-fallback" readonly hidden aria-label="Code du favori"></textarea></li>
-      <li>Ajoute cette page aux favoris : touche l'étoile ☆ (dans la barre d'adresse ou dans le menu ⋮). Déjà dans tes favoris ? Passe à l'étape 3.</li>
-      <li>Ouvre les favoris (menu ⋮ → Favoris). Touche ⋮ à côté de « Boucle Vidéo », puis « Modifier ».</li>
+      <li class="only-android">Ajoute cette page aux favoris : touche l'étoile ☆ (dans la barre d'adresse ou dans le menu ⋮). Déjà dans tes favoris ? Passe à l'étape 3.</li>
+      <li class="only-ios">Ajoute cette page aux favoris : touche le menu ⋯ (en bas), puis « Ajouter aux favoris ». Déjà dans tes favoris ? Passe à l'étape 3.</li>
+      <li class="only-android">Ouvre les favoris (menu ⋮ → Favoris). Touche ⋮ à côté de « Boucle Vidéo », puis « Modifier ».</li>
+      <li class="only-ios">Ouvre les favoris (menu ⋯ → Favoris). Touche « Modifier », puis le favori « Boucle Vidéo ».</li>
       <li>Nom : écris <code>boucle</code>. Adresse : efface tout, fais un appui long, puis « Coller ». L'adresse doit commencer par <code>javascript:</code>.</li>
-      <li>Reviens en arrière pour enregistrer.</li>
+      <li>Enregistre (retour en arrière, ou « OK »).</li>
     </ol>
   </section>
 
@@ -40,8 +42,8 @@
     <li>Lance le favori « boucle ».
       <ul>
         <li>Ordinateur : clique dessus dans la barre des favoris.</li>
-        <li>Android (Brave, Chrome) : touche la barre d'adresse, tape <code>boucle</code>, puis touche la suggestion avec l'étoile ☆. Ne touche pas Entrée : ça lancerait une recherche.</li>
-        <li>iPhone, iPad : ouvre les favoris et touche « boucle ».</li>
+        <li class="only-android">Android (Brave, Chrome) : touche la barre d'adresse, tape <code>boucle</code>, puis touche la suggestion avec l'étoile ☆. Ne touche pas Entrée : ça lancerait une recherche.</li>
+        <li class="only-ios">iPhone, iPad : ouvre les favoris (menu ⋯ → Favoris) et touche « boucle ». Si rien ne se passe dans Brave, c'est que Brave sur iPhone bloque les favoris de ce type : ouvre la vidéo dans Safari et installe le favori là-bas (mêmes étapes).</li>
       </ul></li>
     <li>Un panneau apparaît en bas à droite. – le réduit, × le ferme (relancer le favori le ferme aussi).</li>
   </ol>
@@ -67,6 +69,11 @@ const copyButton = document.querySelector('.copy');
 const status = document.querySelector('.status');
 const fallback = document.querySelector('.code-fallback');
 let code = null;
+
+// iPhone/iPad (un iPad récent se présente comme un Mac tactile) ou Android : on n'affiche que les étapes de l'appareil.
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+if (ios) document.documentElement.dataset.os = 'ios';
+else if (/Android/.test(navigator.userAgent)) document.documentElement.dataset.os = 'android';
 
 // Écran tactile : les étapes pour tablette passent en premier.
 if (matchMedia('(pointer: coarse)').matches) {

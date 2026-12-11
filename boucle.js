@@ -205,6 +205,11 @@ function startBoucle() {
     #boucle-panel .bv-warning { color: #b00020; font-size: 13px; }
     #boucle-panel .bv-warning:empty { display: none; }
     #boucle-panel .bv-bad { border-color: #b00020; }
+    @media (max-width: 500px) { /* téléphone : panneau sur toute la largeur, notes plus courtes */
+      #boucle-panel { right: 8px; left: 8px; width: auto; max-width: none; bottom: calc(8px + env(safe-area-inset-bottom)); }
+      #boucle-panel.bv-min { left: auto; }
+      #boucle-panel textarea { height: 4.5em; }
+    }
     @media (pointer: coarse) {
       #boucle-panel button { min-width: 44px; min-height: 44px; }
       #boucle-panel .bv-time, #boucle-panel textarea { min-height: 44px; font-size: 16px; } /* 16px : évite le zoom auto au focus */
