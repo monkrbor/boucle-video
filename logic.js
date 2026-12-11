@@ -44,7 +44,7 @@ function formatTime(seconds) {
   return pad(Math.floor(s / 60)) + ':' + pad(s % 60);
 }
 
-// Accepte youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/… ; null sinon.
+// Accepte youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/… et /live/… ; null sinon.
 function extractId(input) {
   let url;
   try {
@@ -56,8 +56,8 @@ function extractId(input) {
   let id = null;
   if (host === 'youtu.be') id = url.pathname.slice(1);
   else if (host === 'youtube.com') {
-    const shorts = /^\/shorts\/([^/]+)/.exec(url.pathname);
-    id = shorts ? shorts[1] : url.searchParams.get('v');
+    const path = /^\/(?:shorts|live)\/([^/]+)/.exec(url.pathname);
+    id = path ? path[1] : url.searchParams.get('v');
   }
   return /^[\w-]{11}$/.test(id || '') ? id : null;
 }

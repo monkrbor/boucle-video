@@ -21,7 +21,7 @@
     <ol class="steps">
       <li><button type="button" class="copy" disabled>Copier le code</button> <span class="status" role="status"></span>
         <textarea class="code-fallback" readonly hidden aria-label="Code du favori"></textarea></li>
-      <li>Ajoute cette page aux favoris : touche l'étoile ☆ (dans la barre d'adresse ou dans le menu ⋮).</li>
+      <li>Ajoute cette page aux favoris : touche l'étoile ☆ (dans la barre d'adresse ou dans le menu ⋮). Déjà dans tes favoris ? Passe à l'étape 3.</li>
       <li>Ouvre les favoris (menu ⋮ → Favoris). Touche ⋮ à côté de « Boucle Vidéo », puis « Modifier ».</li>
       <li>Nom : écris <code>boucle</code>. Adresse : efface tout, fais un appui long, puis « Coller ». L'adresse doit commencer par <code>javascript:</code>.</li>
       <li>Reviens en arrière pour enregistrer.</li>
@@ -43,7 +43,7 @@
         <li>Android (Brave, Chrome) : touche la barre d'adresse, tape <code>boucle</code>, puis touche la suggestion avec l'étoile ☆. Ne touche pas Entrée : ça lancerait une recherche.</li>
         <li>iPhone, iPad : ouvre les favoris et touche « boucle ».</li>
       </ul></li>
-    <li>Un panneau apparaît en bas à droite. Relance le favori ou touche × pour le fermer.</li>
+    <li>Un panneau apparaît en bas à droite. – le réduit, × le ferme (relancer le favori le ferme aussi).</li>
   </ol>
 
   <p>Sur ordinateur, ces raccourcis marchent aussi :</p>
@@ -99,7 +99,7 @@ function showFallback() {
   fallback.hidden = false;
   fallback.focus();
   fallback.select();
-  status.textContent = 'Copie automatique refusée : fais un appui long dans le cadre, puis « Copier ».';
+  status.textContent = 'Copie automatique refusée : fais un appui long dans le cadre, « Tout sélectionner », puis « Copier ».';
 }
 
 copyButton.addEventListener('click', () => {

@@ -141,8 +141,19 @@ function startBoucle() {
 
   const button = (text, onclick, ariaLabel) => el('button', { type: 'button', textContent: text, onclick, ariaLabel: ariaLabel || null });
 
+  // Réduit : seul l'en-tête reste visible ; la boucle et la vitesse continuent.
+  const minButton = button('–', () => {
+    const min = panel.classList.toggle('bv-min');
+    minButton.textContent = min ? '+' : '–';
+    minButton.setAttribute('aria-expanded', String(!min));
+  }, 'Réduire ou agrandir');
+  minButton.setAttribute('aria-expanded', 'true');
+
   const panel = el('div', { id: 'boucle-panel', role: 'region', ariaLabel: 'Boucle Vidéo' }, [
-    el('div', { className: 'bv-head' }, [el('span', { textContent: 'Boucle Vidéo' }), button('×', close, 'Fermer')]),
+    el('div', { className: 'bv-head' }, [
+      el('span', { textContent: 'Boucle Vidéo' }),
+      el('span', {}, [minButton, button('×', close, 'Fermer')]),
+    ]),
     el('div', { className: 'bv-row' }, [
       button('Poser A', () => markPoint('a')), timeA,
       button('Poser B', () => markPoint('b')), timeB,
@@ -169,7 +180,10 @@ function startBoucle() {
       box-sizing: border-box; display: grid; gap: 8px; padding: 12px; background: #fff; color: #1c1c1e;
       border: 1px solid #d8d8dc; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.25); font: 14px/1.4 Roboto, Arial, sans-serif; }
     #boucle-panel * { box-sizing: border-box; font: inherit; color: inherit; margin: 0; }
-    #boucle-panel .bv-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+    #boucle-panel .bv-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 600; }
+    #boucle-panel .bv-head > span:last-child { display: flex; gap: 6px; }
+    #boucle-panel.bv-min { width: auto; }
+    #boucle-panel.bv-min > :not(.bv-head) { display: none; }
     #boucle-panel .bv-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     #boucle-panel button, #boucle-panel input, #boucle-panel textarea { background: #fff; border: 1px solid #d8d8dc; border-radius: 6px; padding: 4px 8px; }
     #boucle-panel button { cursor: pointer; }
@@ -212,14 +226,18 @@ function startBoucle() {
   // shortcut: vérification toutes les 50 ms, B peut être dépassé de ~0,4 s à x8 ; passer à un minuteur calculé si ça gêne.
   const timer = setInterval(tick, 50);
   window.addEventListener('keydown', onKey, true); // en capture, avant les raccourcis de YouTube
+  // En plein écran, seul l'élément plein écran est visible : le panneau s'y déplace.
+  const place = () => (document.fullscreenElement || document.body).append(panel);
+  document.addEventListener('fullscreenchange', place);
   document.head.append(style);
-  document.body.append(panel);
+  place();
   tick();
   render();
 
   function close() {
     clearInterval(timer);
     window.removeEventListener('keydown', onKey, true);
+    document.removeEventListener('fullscreenchange', place);
     panel.remove();
     style.remove();
     delete window.__boucle;

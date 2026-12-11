@@ -85,6 +85,7 @@ test('extraction de l\'ID YouTube', () => {
   eq(extractId('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42s'), 'dQw4w9WgXcQ');
   eq(extractId('https://youtu.be/dQw4w9WgXcQ?si=abc'), 'dQw4w9WgXcQ');
   eq(extractId('https://youtube.com/shorts/dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
+  eq(extractId('https://www.youtube.com/live/dQw4w9WgXcQ?si=x'), 'dQw4w9WgXcQ');
   eq(extractId('https://m.youtube.com/watch?v=dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
   eq(extractId('https://example.com/watch?v=dQw4w9WgXcQ'), null);
   eq(extractId('https://www.youtube.com/watch?v=trop-court'), null);
