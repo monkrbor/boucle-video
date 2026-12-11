@@ -75,10 +75,17 @@ test('boucle invalide : A après B, B après la fin, durée inconnue', () => {
 test('temps mm:ss', () => {
   eq(parseTime('01:05'), 65);
   eq(parseTime(' 2:30.5 '), 150.5);
+  eq(parseTime('2:30,5'), 150.5);
+  eq(parseTime('45'), 45);
+  eq(parseTime('1:02:30'), 3750);
   eq(parseTime('1:75'), null);
+  eq(parseTime('1:75:00'), null);
   eq(parseTime('abc'), null);
+  eq(parseTime(''), null);
   eq(formatTime(65.9), '01:05');
   eq(formatTime(0), '00:00');
+  eq(formatTime(3750), '1:02:30');
+  eq(parseTime(formatTime(3750)), 3750);
 });
 
 test('extraction de l\'ID YouTube', () => {

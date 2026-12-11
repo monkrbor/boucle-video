@@ -32,16 +32,22 @@ function loopTarget(time, a, b, duration) {
   return time >= end || time < start - 0.25 ? start : null;
 }
 
-// "mm:ss" ou "mm:ss.d" → secondes ; null si le texte est invalide.
+// "ss", "m:ss" ou "h:mm:ss" (décimales avec . ou ,) → secondes ; null si le texte est invalide.
 function parseTime(text) {
-  const m = /^(\d+):([0-5]?\d(?:\.\d+)?)$/.exec(text.trim());
-  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+  const m = /^(?:(?:(\d+):)?(\d+):)?(\d+(?:[.,]\d+)?)$/.exec(text.trim());
+  if (!m) return null;
+  const [h, min, s] = [Number(m[1] || 0), Number(m[2] || 0), Number(m[3].replace(',', '.'))];
+  if (m[2] != null && s >= 60) return null; // 1:75 est une faute de frappe
+  if (m[1] != null && min >= 60) return null;
+  return h * 3600 + min * 60 + s;
 }
 
+// Secondes → "mm:ss", ou "h:mm:ss" au-delà d'une heure.
 function formatTime(seconds) {
   const s = Math.floor(seconds);
   const pad = (n) => String(n).padStart(2, '0');
-  return pad(Math.floor(s / 60)) + ':' + pad(s % 60);
+  const ms = pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
+  return s >= 3600 ? Math.floor(s / 3600) + ':' + ms : ms;
 }
 
 // Accepte youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/… et /live/… ; null sinon.

@@ -36,7 +36,7 @@ function startBoucle() {
     const time = (v) => (typeof v === 'number' && v >= 0 ? v : null);
     state.a = time(saved.a);
     state.b = time(saved.b);
-    state.speed = SPEEDS.includes(saved.speed) ? saved.speed : 1;
+    if (SPEEDS.includes(saved.speed)) state.speed = saved.speed; // sinon : la vitesse en cours continue
     state.notes = typeof saved.notes === 'string' ? saved.notes : '';
     notes.value = state.notes;
   }
@@ -107,11 +107,12 @@ function startBoucle() {
 
   // --- Panneau --------------------------------------------------------------
 
-  const timeA = el('input', { className: 'bv-time', placeholder: 'mm:ss', ariaLabel: 'Temps A (mm:ss)' });
-  const timeB = el('input', { className: 'bv-time', placeholder: 'mm:ss', ariaLabel: 'Temps B (mm:ss)' });
+  const timeA = el('input', { className: 'bv-time', placeholder: 'm:ss', ariaLabel: 'Temps A' });
+  const timeB = el('input', { className: 'bv-time', placeholder: 'm:ss', ariaLabel: 'Temps B' });
   const loopButton = el('button', { type: 'button', onclick: toggleLoop });
   const speedOutput = el('output', { className: 'bv-speed' });
   const playButton = el('button', { type: 'button', textContent: 'Pause', onclick: togglePlay });
+  const warning = el('p', { className: 'bv-warning', role: 'status' });
   const notes = el('textarea', { rows: 5, ariaLabel: 'Notes', placeholder: 'Notes (gardées pour cette vidéo)' });
   notes.oninput = () => { state.notes = notes.value; save(); };
 
@@ -121,6 +122,11 @@ function startBoucle() {
     speedOutput.textContent = 'x' + state.speed;
     loopButton.textContent = state.loop ? 'Boucle on' : 'Boucle off';
     loopButton.setAttribute('aria-pressed', String(state.loop));
+    const bad = state.a != null && state.b != null && state.a >= state.b;
+    timeA.classList.toggle('bv-bad', bad);
+    timeB.classList.toggle('bv-bad', bad);
+    warning.textContent = !state.id ? 'Ouvre une vidéo YouTube pour utiliser le panneau.'
+      : bad ? 'A doit être avant B.' : '';
   }
 
   [['a', timeA], ['b', timeB]].forEach(([key, input]) => {
@@ -158,6 +164,7 @@ function startBoucle() {
       button('Poser A', () => markPoint('a')), timeA,
       button('Poser B', () => markPoint('b')), timeB,
     ]),
+    warning,
     el('div', { className: 'bv-row' }, [
       loopButton,
       button('−', () => setSpeed(stepSpeed(state.speed, -1)), 'Ralentir'), speedOutput,
@@ -195,6 +202,9 @@ function startBoucle() {
     #boucle-panel textarea { width: 100%; resize: vertical; }
     #boucle-panel > button { justify-self: start; }
     #boucle-panel .bv-hint { color: #6b6b70; font-size: 12px; }
+    #boucle-panel .bv-warning { color: #b00020; font-size: 13px; }
+    #boucle-panel .bv-warning:empty { display: none; }
+    #boucle-panel .bv-bad { border-color: #b00020; }
     @media (pointer: coarse) {
       #boucle-panel button { min-width: 44px; min-height: 44px; }
       #boucle-panel .bv-time, #boucle-panel textarea { min-height: 44px; font-size: 16px; } /* 16px : évite le zoom auto au focus */
@@ -214,7 +224,7 @@ function startBoucle() {
 
   function onKey(e) {
     if (!e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
-    const action = shortcuts[e.key.toLowerCase()];
+    const action = shortcuts[(e.key || '').toLowerCase()];
     if (!action) return;
     e.preventDefault(); // sinon le navigateur imprime (P), ouvre la source (U), les téléchargements (J)…
     e.stopPropagation();

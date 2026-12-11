@@ -11,7 +11,7 @@ JavaScript vanilla, sans dépendance ni serveur : la page d'installation est hé
 
 ## Fichiers
 
-- `logic.js` : la logique pure (liste des vitesses, bornes, boucle A/B, temps mm:ss, ID YouTube).
+- `logic.js` : la logique pure (liste des vitesses, bornes, boucle A/B, temps h:mm:ss, ID YouTube).
 - `boucle.js` : le panneau injecté dans youtube.com.
 - `index.html` : la page d'installation. Elle assemble `logic.js` et `boucle.js` dans le favori.
 - `tests.html` : les tests de `logic.js`, à ouvrir dans un navigateur (le titre de l'onglet indique le résultat).
