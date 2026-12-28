@@ -240,6 +240,8 @@ function startBoucle() {
 
   // shortcut: vérification toutes les 50 ms, B peut être dépassé de ~0,4 s à x8 ; passer à un minuteur calculé si ça gêne.
   const timer = setInterval(tick, 50);
+  // En arrière-plan (écran éteint, autre onglet), le minuteur ralentit ; les événements de la vidéo, non.
+  document.addEventListener('timeupdate', tick, true);
   window.addEventListener('keydown', onKey, true); // en capture, avant les raccourcis de YouTube
   // En plein écran, seul l'élément plein écran est visible : le panneau s'y déplace.
   const place = () => (document.fullscreenElement || document.body).append(panel);
@@ -251,6 +253,7 @@ function startBoucle() {
 
   function close() {
     clearInterval(timer);
+    document.removeEventListener('timeupdate', tick, true);
     window.removeEventListener('keydown', onKey, true);
     document.removeEventListener('fullscreenchange', place);
     panel.remove();
