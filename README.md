@@ -1,5 +1,7 @@
 # Boucle Vidéo
 
+**[Installer Boucle Vidéo](https://monkrbor.github.io/boucle-video/)** (les étapes changent selon ton appareil)
+
 Un favori (« bookmarklet ») qui ajoute un panneau sur youtube.com pour répéter un passage en boucle (A/B), changer la vitesse de x0.25 à x8, et prendre des notes.
 JavaScript vanilla, sans dépendance ni serveur : la page d'installation est hébergée sur GitHub Pages, et le favori s'exécute dans le navigateur.
 
