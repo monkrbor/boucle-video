@@ -12,19 +12,34 @@
 </header>
 
 <main>
-  <p>Répète un passage d'une vidéo YouTube en boucle et change sa vitesse de x0.25 à x8, directement sur youtube.com.</p>
+  <p>Répète un passage d'une vidéo YouTube en boucle et change sa vitesse de x0.25 à x8, directement sur youtube.com. Une appli pour Android, un favori pour iPhone et ordinateur.</p>
 
-  <h2>Installer</h2>
+  <h2 id="installer">Installer</h2>
+
+  <section id="install-android">
+    <h3>Sur Android (tablette ou téléphone) : l'appli</h3>
+    <p>L'appli ouvre YouTube avec le panneau déjà dedans : rien d'autre à installer.</p>
+    <p><a class="bookmarklet" href="https://github.com/monkrbor/boucle-video/releases/latest/download/BoucleVideo.apk">Télécharger l'appli (APK)</a></p>
+    <ol class="steps">
+      <li>Touche le bouton ci-dessus, puis ouvre le fichier téléchargé.</li>
+      <li>Android demande d'autoriser l'installation depuis ce navigateur : touche « Paramètres », active l'option, puis reviens en arrière.</li>
+      <li>Touche « Installer ». L'appli « Boucle Vidéo » apparaît avec tes autres applis.</li>
+    </ol>
+    <p>Pour ouvrir une vidéo de l'appli YouTube dans Boucle Vidéo : « Partager » sous la vidéo, puis « Boucle Vidéo ».</p>
+  </section>
 
   <section id="install-touch">
-    <h3>Sur tablette ou téléphone</h3>
+    <h3 class="only-ios">Sur iPhone et iPad : le favori, dans Safari</h3>
+    <h3 class="only-android">Sur Android sans l'appli : le favori</h3>
+    <h3 class="only-other">Sur tablette ou téléphone : le favori</h3>
+    <p class="only-ios">Apple n'autorise pas d'appli hors de l'App Store : sur iPhone, le panneau passe par un favori. Fais ces étapes dans <strong>Safari</strong> (Brave sur iPhone ne lance pas les favoris de ce type).</p>
     <ol class="steps">
       <li><button type="button" class="copy" disabled>Copier le code</button> <span class="status" role="status"></span>
         <textarea class="code-fallback" readonly hidden aria-label="Code du favori"></textarea></li>
       <li class="only-android">Ajoute cette page aux favoris : touche l'étoile ☆ (dans la barre d'adresse ou dans le menu ⋮). Déjà dans tes favoris ? Passe à l'étape 3.</li>
-      <li class="only-ios">Ajoute cette page aux favoris : touche le menu ⋯ (en bas), puis « Ajouter aux favoris ». Déjà dans tes favoris ? Passe à l'étape 3.</li>
+      <li class="only-ios">Ajoute cette page aux favoris : touche le bouton Partager (le carré avec une flèche), puis « Ajouter un signet ». Déjà dans tes favoris ? Passe à l'étape 3.</li>
       <li class="only-android">Ouvre les favoris (menu ⋮ → Favoris). Touche ⋮ à côté de « Boucle Vidéo », puis « Modifier ».</li>
-      <li class="only-ios">Ouvre les favoris (menu ⋯ → Favoris). Touche « Modifier », puis le favori « Boucle Vidéo ».</li>
+      <li class="only-ios">Ouvre les signets (l'icône en forme de livre). Touche « Modifier », puis le signet « Boucle Vidéo ».</li>
       <li>Nom : écris <code>boucle</code>. Adresse : efface tout, fais un appui long, puis « Coller ». L'adresse doit commencer par <code>javascript:</code>.</li>
       <li>Enregistre (retour en arrière, ou « OK »).</li>
     </ol>
@@ -38,12 +53,13 @@
 
   <h2>Utiliser</h2>
   <ol>
-    <li>Ouvre une vidéo sur youtube.com, dans le navigateur (pas dans l'app YouTube).</li>
+    <li>Ouvre une vidéo sur youtube.com : dans l'appli Boucle Vidéo, ou dans le navigateur (pas dans l'appli YouTube).</li>
     <li>Lance le favori « boucle ».
       <ul>
         <li>Ordinateur : clique dessus dans la barre des favoris.</li>
-        <li class="only-android">Android (Brave, Chrome) : touche la barre d'adresse, tape <code>boucle</code>, puis touche la suggestion avec l'étoile ☆. Ne touche pas Entrée : ça lancerait une recherche.</li>
-        <li class="only-ios">iPhone, iPad : ouvre les favoris (menu ⋯ → Favoris) et touche « boucle ». Si rien ne se passe dans Brave, c'est que Brave sur iPhone bloque les favoris de ce type : ouvre la vidéo dans Safari et installe le favori là-bas (mêmes étapes).</li>
+        <li class="only-android">Android avec l'appli : rien à faire, le panneau est là dès qu'une vidéo s'ouvre.</li>
+        <li class="only-android">Android avec le favori (Brave, Chrome) : touche la barre d'adresse, tape <code>boucle</code>, puis touche la suggestion avec l'étoile ☆. Ne touche pas Entrée : ça lancerait une recherche.</li>
+        <li class="only-ios">iPhone, iPad (Safari) : ouvre les signets (l'icône en forme de livre) et touche « boucle ».</li>
       </ul></li>
     <li>Un panneau apparaît en bas de l'écran. – le réduit, × le ferme (relancer le favori le ferme aussi).</li>
   </ol>
@@ -75,14 +91,13 @@ const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigato
 if (ios) document.documentElement.dataset.os = 'ios';
 else if (/Android/.test(navigator.userAgent)) document.documentElement.dataset.os = 'android';
 
-// Écran tactile : les étapes pour tablette passent en premier.
-if (matchMedia('(pointer: coarse)').matches) {
-  const desktop = document.getElementById('install-desktop');
-  desktop.parentNode.insertBefore(document.getElementById('install-touch'), desktop);
-} else {
-  const touch = document.getElementById('install-touch');
-  touch.parentNode.insertBefore(document.getElementById('install-desktop'), touch);
-}
+else document.documentElement.dataset.os = 'other';
+
+// Les étapes de l'appareil passent en premier : appli (Android), favori (iPhone, tactile), favori (ordinateur).
+const order = { android: ['install-android', 'install-touch', 'install-desktop'], ios: ['install-touch', 'install-desktop', 'install-android'] }[document.documentElement.dataset.os]
+  || (matchMedia('(pointer: coarse)').matches ? ['install-touch', 'install-android', 'install-desktop'] : ['install-desktop', 'install-android', 'install-touch']);
+const title = document.getElementById('installer');
+order.reverse().forEach((id) => title.after(document.getElementById(id)));
 
 Promise.all(['logic.js', 'boucle.js'].map((f) => fetch(f, { cache: 'no-cache' }).then((r) => {
   if (!r.ok) throw new Error(f);

@@ -1,6 +1,8 @@
 // Panneau injecté dans youtube.com par le favori (voir index.html).
 // Le favori contient logic.js suivi de ce fichier : SPEEDS, loopTarget, etc. sont donc en portée.
 // Un second clic sur le favori ferme le panneau.
+// L'app Android (dossier android/) charge les mêmes fichiers avec window.BOUCLE_APP = true :
+// le panneau ne s'y ferme pas (pas de ×) et se cache hors des pages de vidéo.
 
 if (window.__boucle) window.__boucle.close();
 else startBoucle();
@@ -125,6 +127,7 @@ function startBoucle() {
     const bad = state.a != null && state.b != null && state.a >= state.b;
     timeA.classList.toggle('bv-bad', bad);
     timeB.classList.toggle('bv-bad', bad);
+    panel.classList.toggle('bv-noid', !state.id);
     warning.textContent = !state.id ? 'Ouvre une vidéo YouTube pour utiliser le panneau.'
       : bad ? 'A doit être avant B.' : '';
   }
@@ -158,7 +161,7 @@ function startBoucle() {
   const panel = el('div', { id: 'boucle-panel', role: 'region', ariaLabel: 'Boucle Vidéo' }, [
     el('div', { className: 'bv-head' }, [
       el('span', { textContent: 'Boucle Vidéo' }),
-      el('span', {}, [minButton, button('×', close, 'Fermer')]),
+      el('span', {}, window.BOUCLE_APP ? [minButton] : [minButton, button('×', close, 'Fermer')]),
     ]),
     el('div', { className: 'bv-row' }, [
       button('Poser A', () => markPoint('a')), timeA,
@@ -205,6 +208,7 @@ function startBoucle() {
     #boucle-panel .bv-warning { color: #b00020; font-size: 13px; }
     #boucle-panel .bv-warning:empty { display: none; }
     #boucle-panel .bv-bad { border-color: #b00020; }
+    ${window.BOUCLE_APP ? '#boucle-panel.bv-noid { display: none; }' : ''}
     @media (max-width: 500px) { /* téléphone : panneau sur toute la largeur, notes plus courtes */
       #boucle-panel { right: 8px; left: 8px; width: auto; max-width: none; bottom: calc(8px + env(safe-area-inset-bottom)); }
       #boucle-panel.bv-min { left: auto; }
