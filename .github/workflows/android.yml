@@ -1,7 +1,6 @@
 # Construit l'appli Android (APK) et la publie dans la release « apk » (lien : releases/latest/download/BoucleVideo.apk).
-# Clé de signature : si le secret KEYSTORE_B64 existe (keystore PKCS12 en base64, mot de passe dans KEYSTORE_PASS),
-# chaque version se met à jour par-dessus l'ancienne. Sinon, une nouvelle clé est créée à chaque construction :
-# il faut alors désinstaller l'ancienne appli avant d'installer la nouvelle (A, B et les notes sont perdus).
+# Clé de signature : celle du dépôt (android/signing/, publique : voir son LISEZMOI), toujours la même,
+# pour que chaque version s'installe par-dessus l'ancienne. Les secrets KEYSTORE_B64 et KEYSTORE_PASS, s'ils existent, la remplacent.
 name: APK Android
 on:
   push:
@@ -33,12 +32,11 @@ jobs:
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
             P="$KEYSTORE_PASS"
           else
-            P=$(openssl rand -hex 24)
-            keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -storetype PKCS12 -alias bouclevideo \
-              -keyalg RSA -keysize 2048 -validity 10000 -storepass "$P" -keypass "$P" -dname "CN=Boucle Video"
+            cp android/signing/bouclevideo.p12 "$RUNNER_TEMP/release.jks"
+            P=$(cat android/signing/mot-de-passe.txt)
           fi
-          echo "::add-mask::$P"
-          { echo "KS_FILE=$RUNNER_TEMP/release.jks"; echo "KS_PASS=$P"; } >> "$GITHUB_ENV"
+          FP=$(keytool -list -v -keystore "$RUNNER_TEMP/release.jks" -storepass "$P" | grep 'SHA256:' | head -1 | sed 's/.*SHA256: *//')
+          { echo "KS_FILE=$RUNNER_TEMP/release.jks"; echo "KS_PASS=$P"; echo "KS_FP=$FP"; } >> "$GITHUB_ENV"
       - name: Construire l'APK
         env:
           VERSION_CODE: ${{ github.run_number }}
@@ -49,7 +47,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk BoucleVideo.apk
-          NOTES="Appli Android de Boucle Vidéo (version 1.${{ github.run_number }}). Mode d'emploi : https://monkrbor.github.io/boucle-video/"
+          NOTES="Appli Android de Boucle Vidéo (version 1.${{ github.run_number }}). Mode d'emploi : https://monkrbor.github.io/boucle-video/
+
+          Empreinte SHA-256 du certificat : $KS_FP"
           if gh release view apk >/dev/null 2>&1; then gh release edit apk --notes "$NOTES" --latest
           else gh release create apk --target "$GITHUB_SHA" --title "Boucle Vidéo pour Android" --notes "$NOTES" --latest; fi
           gh release upload apk BoucleVideo.apk --clobber

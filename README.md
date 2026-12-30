@@ -60,7 +60,7 @@ Ouvre la page d'installation, affiche la barre des favoris (Ctrl+Maj+B) et gliss
 - **Le menu de vitesse de YouTube ne change rien.** Tant que le panneau est ouvert, c'est lui qui décide de la vitesse.
 - **Le favori ne fait rien sur iPhone.** Utilise Safari, pas Brave ni Chrome.
 - **Sur Android, le favori lance une recherche.** Tape `boucle` dans la barre d'adresse et touche la suggestion avec l'étoile, pas Entrée. Ou installe l'appli.
-- **Mise à jour de l'appli Android refusée.** Désinstalle l'ancienne version d'abord (voir [Signature de l'APK](#signature-de-lapk)).
+- **Mise à jour de l'appli Android refusée.** Arrive seulement si ton appli vient d'avant la version 1.3 : désinstalle-la, puis installe la nouvelle. Ensuite, les mises à jour passent par-dessus.
 - **Pas de connexion à son compte Google dans l'appli.** Google refuse les connexions depuis les applis de ce type. L'appli marche sans compte.
 - **Sur iPhone, le panneau disparaît en plein écran.** Le plein écran d'iPhone est celui du système. Sors du plein écran pour te servir du panneau.
 - **Si YouTube change sa page**, le panneau peut cesser de marcher jusqu'à une mise à jour.
@@ -101,12 +101,12 @@ gradle -p android assembleRelease
 
 ### Signature de l'APK
 
-Sans secret, chaque construction crée une nouvelle clé : pour mettre à jour, il faut désinstaller l'ancienne appli, ce qui efface A, B et les notes.
-Pour des mises à jour par-dessus l'ancienne version, crée une clé une fois et ajoute deux secrets au dépôt (*Settings → Secrets and variables → Actions*) :
+Chaque APK est signé avec la clé du dépôt (`android/signing/`), toujours la même : les mises à jour s'installent par-dessus l'ancienne version, sans rien perdre.
+Cette clé est publique (voir `android/signing/LISEZMOI.md`) : **n'installe Boucle Vidéo que depuis les [releases de ce dépôt](https://github.com/monkrbor/boucle-video/releases)**. L'empreinte du certificat est affichée dans chaque release.
+
+Pour une clé privée à la place : crée-la, puis ajoute deux secrets au dépôt (*Settings → Secrets and variables → Actions*). Attention, changer de clé oblige à réinstaller l'appli une fois.
 
 ```sh
 keytool -genkeypair -keystore boucle.jks -storetype PKCS12 -alias bouclevideo -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Boucle Video"
 base64 -w0 boucle.jks   # → secret KEYSTORE_B64 ; le mot de passe choisi → secret KEYSTORE_PASS
 ```
-
-Garde `boucle.jks` et son mot de passe : sans eux, plus de mise à jour possible par-dessus l'appli installée.
