@@ -31,7 +31,6 @@
   <section id="install-touch">
     <h3 class="only-ios">Sur iPhone et iPad : le favori, dans Safari</h3>
     <h3 class="only-android">Sur Android sans l'appli : le favori</h3>
-    <h3 class="only-other">Sur tablette ou téléphone : le favori</h3>
     <p class="only-ios">Apple n'autorise pas d'appli hors de l'App Store : sur iPhone, le panneau passe par un favori. Fais ces étapes dans <strong>Safari</strong> (Brave sur iPhone ne lance pas les favoris de ce type).</p>
     <ol class="steps">
       <li><button type="button" class="copy" disabled>Copier le code</button> <span class="status" role="status"></span>
@@ -49,19 +48,20 @@
     <h3>Sur ordinateur</h3>
     <p>Affiche la barre des favoris (Ctrl+Maj+B), puis glisse ce bouton dedans.</p>
     <p><a id="bookmarklet" class="bookmarklet" href="#">boucle</a></p>
+    <p class="only-other">Sur iPhone ou tablette : ouvre cette page sur l'appareil, les étapes s'adaptent à lui.</p>
   </section>
 
   <h2>Utiliser</h2>
   <ol>
     <li>Ouvre une vidéo sur youtube.com : dans l'appli Boucle Vidéo, ou dans le navigateur (pas dans l'appli YouTube).</li>
-    <li>Lance le favori « boucle ».
+    <li>Ouvre le panneau :
       <ul>
-        <li>Ordinateur : clique dessus dans la barre des favoris.</li>
+        <li>Ordinateur : clique sur le favori « boucle » dans la barre des favoris.</li>
         <li class="only-android">Android avec l'appli : rien à faire, le panneau est là dès qu'une vidéo s'ouvre.</li>
         <li class="only-android">Android avec le favori (Brave, Chrome) : touche la barre d'adresse, tape <code>boucle</code>, puis touche la suggestion avec l'étoile ☆. Ne touche pas Entrée : ça lancerait une recherche.</li>
         <li class="only-ios">iPhone, iPad (Safari) : ouvre les signets (l'icône en forme de livre) et touche « boucle ».</li>
       </ul></li>
-    <li>Un panneau apparaît en bas de l'écran. – le réduit, × le ferme (relancer le favori le ferme aussi).</li>
+    <li>Le panneau est en bas de l'écran. – le réduit. Avec le favori, × le ferme (relancer le favori aussi).</li>
   </ol>
 
   <p>Sur ordinateur, ces raccourcis marchent aussi :</p>
@@ -91,7 +91,7 @@ const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigato
 if (ios) document.documentElement.dataset.os = 'ios';
 else if (/Android/.test(navigator.userAgent)) document.documentElement.dataset.os = 'android';
 
-else document.documentElement.dataset.os = 'other';
+else document.documentElement.dataset.os = 'other'; // ordinateur : pas d'étapes tactiles, l'appareil mobile ouvrira la page lui-même
 
 // Les étapes de l'appareil passent en premier : appli (Android), favori (iPhone, tactile), favori (ordinateur).
 const order = { android: ['install-android', 'install-touch', 'install-desktop'], ios: ['install-touch', 'install-desktop', 'install-android'] }[document.documentElement.dataset.os]
