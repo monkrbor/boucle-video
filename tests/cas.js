@@ -79,6 +79,12 @@ function lancerTests(test, eq) {
     eq(extractId('https://www.youtube.com/watch?v=trop-court'), null);
     eq(extractId('pas une url'), null);
   });
+
+  test('compteur de la boucle', () => {
+    eq(countLabel(0), '0 répétition');
+    eq(countLabel(1), '1 répétition');
+    eq(countLabel(12), '12 répétitions');
+  });
 }
 
 if (typeof module !== 'undefined') module.exports = lancerTests;

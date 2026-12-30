@@ -23,11 +23,11 @@ test('syntaxe des fichiers .js', () => {
 // logic.js est un script de navigateur : on l'exécute dans un contexte à part, comme une balise <script>.
 const ctx = vm.createContext({ URL });
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'logic.js'), 'utf8') + '\nthis.SPEEDS = SPEEDS;', ctx);
-for (const nom of ['buildSpeeds', 'clamp', 'stepSpeed', 'loopTarget', 'parseTime', 'formatTime', 'extractId']) {
+for (const nom of ['buildSpeeds', 'clamp', 'stepSpeed', 'loopTarget', 'parseTime', 'formatTime', 'extractId', 'countLabel']) {
   if (typeof ctx[nom] !== 'function') { echecs++; console.log('✗ logic.js : ' + nom + ' manquant'); }
 }
 Object.assign(global, { SPEEDS: ctx.SPEEDS }, Object.fromEntries(
-  ['clamp', 'stepSpeed', 'loopTarget', 'parseTime', 'formatTime', 'extractId'].map((n) => [n, ctx[n]])));
+  ['clamp', 'stepSpeed', 'loopTarget', 'parseTime', 'formatTime', 'extractId', 'countLabel'].map((n) => [n, ctx[n]])));
 require('./cas.js')(test, eq);
 
 console.log('\n' + (total - echecs) + '/' + total + ' tests passent');

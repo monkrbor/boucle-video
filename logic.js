@@ -32,6 +32,11 @@ function loopTarget(time, a, b, duration) {
   return time >= end || time < start - 0.25 ? start : null;
 }
 
+// Compteur de la boucle : « 1 répétition », « 3 répétitions ».
+function countLabel(n) {
+  return n + (n > 1 ? ' répétitions' : ' répétition');
+}
+
 // "ss", "m:ss" ou "h:mm:ss" (décimales avec . ou ,) → secondes ; null si le texte est invalide.
 function parseTime(text) {
   const m = /^(?:(?:(\d+):)?(\d+):)?(\d+(?:[.,]\d+)?)$/.exec(text.trim());

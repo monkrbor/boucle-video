@@ -30,6 +30,8 @@
 .time { width: 5.5rem; text-align: center; font-variant-numeric: tabular-nums; font-size: 16px; }
 .time.bad { border-color: #c0392b; }
 .speed { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.count { font-weight: 600; font-variant-numeric: tabular-nums; }
+.count[hidden] { display: none; }
 #speed { min-width: 3rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 .notes label { font-weight: 600; }
 .notes textarea { width: 100%; resize: vertical; font-size: 16px; }

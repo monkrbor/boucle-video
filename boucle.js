@@ -63,12 +63,14 @@ function startBoucle() {
 
   function setPoint(key, seconds) {
     state[key] = seconds;
+    count = 0; // nouveau passage : le compteur repart de zéro
     save();
     render();
   }
 
   function toggleLoop() {
     state.loop = !state.loop;
+    if (state.loop) count = 0;
     render();
   }
 
@@ -89,6 +91,7 @@ function startBoucle() {
     if (id !== state.id) { // YouTube change de vidéo sans recharger la page
       state.id = id;
       restore(id);
+      count = 0;
       render();
     }
     const v = video();
@@ -103,6 +106,10 @@ function startBoucle() {
     const target = loopTarget(v.currentTime, state.a, state.b, end);
     if (target == null) return;
     const ended = v.ended;
+    if (target < v.currentTime) { // retour au début du passage (pas le saut en avant vers A)
+      count++;
+      renderCount();
+    }
     v.currentTime = target;
     if (ended) v.play().catch(() => {});
   }
@@ -114,6 +121,13 @@ function startBoucle() {
   const loopButton = el('button', { type: 'button', onclick: toggleLoop });
   const speedOutput = el('output', { className: 'bv-speed' });
   const playButton = el('button', { type: 'button', textContent: 'Pause', onclick: togglePlay });
+  let count = 0; // retours au début du passage depuis que la boucle est activée
+  const countOutput = el('output', { className: 'bv-count' });
+
+  function renderCount() {
+    countOutput.textContent = countLabel(count);
+    countOutput.hidden = !state.loop && count === 0;
+  }
   const warning = el('p', { className: 'bv-warning', role: 'status' });
   const notes = el('textarea', { rows: 5, ariaLabel: 'Notes', placeholder: 'Notes (gardées pour cette vidéo)' });
   notes.oninput = () => { state.notes = notes.value; save(); };
@@ -124,6 +138,7 @@ function startBoucle() {
     speedOutput.textContent = 'x' + state.speed;
     loopButton.textContent = state.loop ? 'Boucle on' : 'Boucle off';
     loopButton.setAttribute('aria-pressed', String(state.loop));
+    renderCount();
     const bad = state.a != null && state.b != null && state.a >= state.b;
     timeA.classList.toggle('bv-bad', bad);
     timeB.classList.toggle('bv-bad', bad);
@@ -177,6 +192,7 @@ function startBoucle() {
     el('div', { className: 'bv-row' }, [
       button('−5 s', seekBack, 'Reculer de 5 secondes'),
       playButton,
+      countOutput,
     ]),
     notes,
     button('Insérer le temps', insertTime),
@@ -205,6 +221,8 @@ function startBoucle() {
     #boucle-panel textarea { width: 100%; resize: vertical; }
     #boucle-panel > button { justify-self: start; }
     #boucle-panel .bv-hint { color: #6b6b70; font-size: 12px; }
+    #boucle-panel .bv-count { margin-left: 4px; color: #6b6b70; font-variant-numeric: tabular-nums; }
+    #boucle-panel .bv-count[hidden] { display: none; }
     #boucle-panel .bv-warning { color: #b00020; font-size: 13px; }
     #boucle-panel .bv-warning:empty { display: none; }
     #boucle-panel .bv-bad { border-color: #b00020; }

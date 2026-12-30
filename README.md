@@ -30,6 +30,7 @@ Deux façons de s'en servir :
 
 - **Boucle A/B.** « Poser A », « Poser B », puis « Boucle » : le passage se répète. Sans A ni B, toute la vidéo tourne en boucle.
 - **Vitesse de x0.25 à x8.** Par pas de 0.25 jusqu'à x2, puis de 0.5 jusqu'à x8.
+- **Compteur de répétitions.** Affiche combien de fois le passage a recommencé. Il repart de zéro quand tu relances la boucle, changes A ou B, ou changes de vidéo.
 - **Notes.** Une zone de notes par vidéo, avec « Insérer le temps » pour noter le moment exact.
 - **Tout est retenu.** A, B, la vitesse et les notes sont gardés pour chaque vidéo, sur l'appareil. L'appli web garde aussi la liste des vidéos récentes.
 - **Partage.** Depuis l'appli YouTube, « Partager » vers Boucle Vidéo ouvre la vidéo (appli Android, ou appli web installée sur Android).

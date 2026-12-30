@@ -8,6 +8,7 @@ const MAX_RECENT = 12;
 const state = { id: null, a: null, b: null, speed: lastSpeed(), loop: false, notes: '' };
 let player = null;
 let ready = false;
+let count = 0; // retours au début du passage depuis que la boucle est activée
 let loading = true; // vidéo en chargement : le lecteur remet x1 tout seul, ce n'est pas un choix
 let speeds = [1]; // vitesses acceptées par le lecteur, dans l'ordre de SPEEDS
 
@@ -81,6 +82,7 @@ function loadApi() {
 async function openVideo(id, how) {
   state.id = id;
   state.loop = false;
+  count = 0;
   restore(id);
   if (how === 'push') history.pushState({ id }, '', '?v=' + id);
   else if (how === 'replace') history.replaceState({ id }, '', '?v=' + id);
@@ -122,6 +124,8 @@ async function openVideo(id, how) {
         }
         // Fin de la vidéo avec la boucle sans B : on repart de A.
         if (e.data === YT.PlayerState.ENDED && state.loop) {
+          count++;
+          renderCount();
           player.seekTo(state.a || 0, true);
           player.playVideo();
         }
@@ -161,6 +165,7 @@ const now = () => (ready ? player.getCurrentTime() : 0);
 
 function setPoint(key, seconds) {
   state[key] = seconds;
+  count = 0; // nouveau passage : le compteur repart de zéro
   save();
   render();
 }
@@ -175,6 +180,7 @@ function step(direction) {
 
 function toggleLoop() {
   state.loop = !state.loop;
+  if (state.loop) count = 0;
   render();
   tick(); // avant A ou après B : saut immédiat
 }
@@ -192,8 +198,14 @@ function seekBack() {
 function tick() {
   if (!ready || !state.loop || !state.id) return;
   // On repart un peu avant la fin, sinon le lecteur affiche ses suggestions.
-  const target = loopTarget(now(), state.a, state.b, player.getDuration() - 0.3);
-  if (target != null) player.seekTo(target, true);
+  const time = now();
+  const target = loopTarget(time, state.a, state.b, player.getDuration() - 0.3);
+  if (target == null) return;
+  if (target < time) { // retour au début du passage (pas le saut en avant vers A)
+    count++;
+    renderCount();
+  }
+  player.seekTo(target, true);
 }
 
 // --- Affichage -----------------------------------------------------------------
@@ -210,11 +222,17 @@ function render() {
   $('faster').disabled = state.speed >= speeds[speeds.length - 1];
   $('loop').textContent = state.loop ? 'Boucle on' : 'Boucle off';
   $('loop').setAttribute('aria-pressed', String(state.loop));
+  renderCount();
   const bad = state.a != null && state.b != null && state.a >= state.b;
   $('time-a').classList.toggle('bad', bad);
   $('time-b').classList.toggle('bad', bad);
   showWarning(bad ? 'A doit être avant B.' : '');
   renderPlay();
+}
+
+function renderCount() {
+  $('count').textContent = countLabel(count);
+  $('count').hidden = !state.loop && count === 0;
 }
 
 function renderPlay() {
