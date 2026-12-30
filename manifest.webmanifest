@@ -1,0 +1,24 @@
+{
+  "name": "Boucle Vidéo",
+  "short_name": "Boucle",
+  "description": "Répète un passage d'une vidéo YouTube en boucle, change sa vitesse et prends des notes.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "fr",
+  "background_color": "#fafafa",
+  "theme_color": "#2f5bd3",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  },
+  "categories": ["music", "education", "entertainment"]
+}

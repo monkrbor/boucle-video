@@ -2,11 +2,11 @@
 
 # Boucle Vidéo
 
-**Répète un passage d'une vidéo YouTube en boucle et change sa vitesse de x0.25 à x8.**
+**Répète un passage d'une vidéo YouTube en boucle, change sa vitesse et prends des notes.**
 
-Gratuit, sans pub, sans compte, code ouvert. Une appli pour Android, un favori pour iPhone et ordinateur.
+Gratuit, sans pub, sans compte, code ouvert. Une appli web installable sur iPhone, Android et ordinateur, et jusqu'à x8 avec l'appli Android ou le favori.
 
-### [Installer Boucle Vidéo](https://monkrbor.github.io/boucle-video/) · [Télécharger l'appli Android](https://github.com/monkrbor/boucle-video/releases/latest/download/BoucleVideo.apk)
+### [Ouvrir Boucle Vidéo](https://monkrbor.github.io/boucle-video/) · [Installer (jusqu'à x8)](https://monkrbor.github.io/boucle-video/installer.html) · [Télécharger l'appli Android](https://github.com/monkrbor/boucle-video/releases/latest/download/BoucleVideo.apk)
 
 </div>
 
@@ -20,16 +20,35 @@ Gratuit, sans pub, sans compte, code ouvert. Une appli pour Android, un favori p
 
 ## Ce que fait l'app
 
+Deux façons de s'en servir :
+
+| | Appli web | Appli Android, favori |
+|---|---|---|
+| Où | [monkrbor.github.io/boucle-video](https://monkrbor.github.io/boucle-video/), installable sur l'écran d'accueil | sur youtube.com, avec un panneau ajouté |
+| Vitesse | x0.25 à x2 | x0.25 à x8 |
+| Appareils | tous | Android (appli), iPhone et ordinateur (favori) |
+
 - **Boucle A/B.** « Poser A », « Poser B », puis « Boucle » : le passage se répète. Sans A ni B, toute la vidéo tourne en boucle.
 - **Vitesse de x0.25 à x8.** Par pas de 0.25 jusqu'à x2, puis de 0.5 jusqu'à x8.
 - **Notes.** Une zone de notes par vidéo, avec « Insérer le temps » pour noter le moment exact.
-- **Tout est retenu.** A, B, la vitesse et les notes sont gardés pour chaque vidéo, sur l'appareil.
+- **Tout est retenu.** A, B, la vitesse et les notes sont gardés pour chaque vidéo, sur l'appareil. L'appli web garde aussi la liste des vidéos récentes.
+- **Partage.** Depuis l'appli YouTube, « Partager » vers Boucle Vidéo ouvre la vidéo (appli Android, ou appli web installée sur Android).
 - **Raccourcis clavier** (ordinateur) : Ctrl+B recule de 5 s, Ctrl+L boucle, Ctrl+P pause, Ctrl+U plus vite, Ctrl+J moins vite.
 - **Boutons tactiles** sur tablette et téléphone : −5 s, Pause / Lecture, réduire le panneau.
 
 ## Installer
 
-La page **[monkrbor.github.io/boucle-video](https://monkrbor.github.io/boucle-video/)** détecte ton appareil et montre les bonnes étapes.
+### L'appli web (tous les appareils, jusqu'à x2)
+
+Ouvre **[monkrbor.github.io/boucle-video](https://monkrbor.github.io/boucle-video/)** et colle un lien YouTube. Pour l'avoir sur l'écran d'accueil :
+
+- **iPhone, iPad** : dans Safari, Partager, puis « Sur l'écran d'accueil ».
+- **Android** : dans Chrome ou Brave, menu ⋮, puis « Installer l'appli » ou « Ajouter à l'écran d'accueil ».
+- **Ordinateur** : dans Chrome, Edge ou Brave, l'icône d'installation dans la barre d'adresse.
+
+### Jusqu'à x8
+
+La page **[installer.html](https://monkrbor.github.io/boucle-video/installer.html)** détecte ton appareil et montre les bonnes étapes.
 
 ### Android (tablette ou téléphone) : l'appli
 
@@ -50,14 +69,15 @@ Ouvre la page d'installation, affiche la barre des favoris (Ctrl+Maj+B) et gliss
 
 ## Utiliser
 
-1. Ouvre une vidéo : dans l'appli Boucle Vidéo, ou sur youtube.com dans le navigateur puis lance le favori **boucle**.
-2. Le panneau apparaît en bas de l'écran. Pose A et B, active la boucle, règle la vitesse.
+1. Ouvre une vidéo : colle son lien dans l'appli web, ouvre-la dans l'appli Android, ou va sur youtube.com et lance le favori **boucle**.
+2. Pose A et B, active la boucle, règle la vitesse. Avec l'appli Android et le favori, les boutons sont dans un panneau en bas de l'écran.
 3. A et B se tapent aussi à la main : `45`, `1:30` ou `1:02:30`. Pour effacer A ou B, vide le champ.
 
 ## Problèmes fréquents
 
 - **Pas de son au-delà de x4 environ.** C'est le navigateur qui coupe le son à ces vitesses. La vidéo continue.
-- **Le menu de vitesse de YouTube ne change rien.** Tant que le panneau est ouvert, c'est lui qui décide de la vitesse.
+- **L'appli web s'arrête à x2.** C'est la limite du lecteur YouTube intégrable. Pour plus, utilise l'appli Android ou le favori.
+- **Le menu de vitesse de YouTube ne change rien** (appli Android, favori). Tant que le panneau est ouvert, c'est lui qui décide de la vitesse.
 - **Le favori ne fait rien sur iPhone.** Utilise Safari, pas Brave ni Chrome.
 - **Sur Android, le favori lance une recherche.** Tape `boucle` dans la barre d'adresse et touche la suggestion avec l'étoile, pas Entrée. Ou installe l'appli.
 - **Mise à jour de l'appli Android refusée.** Arrive seulement si ton appli vient d'avant la version 1.3 : désinstalle-la, puis installe la nouvelle. Ensuite, les mises à jour passent par-dessus.
@@ -65,9 +85,9 @@ Ouvre la page d'installation, affiche la barre des favoris (Ctrl+Maj+B) et gliss
 - **Sur iPhone, le panneau disparaît en plein écran.** Le plein écran d'iPhone est celui du système. Sors du plein écran pour te servir du panneau.
 - **Si YouTube change sa page**, le panneau peut cesser de marcher jusqu'à une mise à jour.
 
-### Pourquoi pas un lecteur YouTube intégré dans une page ?
+### Pourquoi l'appli web s'arrête à x2 ?
 
-Le lecteur intégrable de YouTube (IFrame API) plafonne la vitesse à x2 ([documentation](https://developers.google.com/youtube/iframe_api_reference#setPlaybackRate)). Sur youtube.com, la vidéo accepte jusqu'à x16. L'appli et le favori agissent donc sur la page de YouTube elle-même.
+Le lecteur intégrable de YouTube (IFrame API) plafonne la vitesse à x2 ([documentation](https://developers.google.com/youtube/iframe_api_reference#setPlaybackRate)). Sur youtube.com, la vidéo accepte jusqu'à x16. L'appli Android et le favori agissent donc sur la page de YouTube elle-même.
 Rien n'est téléchargé ni copié : seules la vitesse et la position de lecture changent, dans ton appareil. Les [conditions d'utilisation de YouTube](https://www.youtube.com/t/terms) interdisent de récupérer les vidéos hors de leurs lecteurs, ce que cette approche évite.
 
 ## Pour les développeurs
@@ -78,7 +98,9 @@ JavaScript vanilla, sans dépendance ni serveur. Le site est servi par GitHub Pa
 |---|---|
 | `logic.js` | Logique pure : vitesses, boucle A/B, temps h:mm:ss, ID YouTube. |
 | `boucle.js` | Le panneau ajouté à youtube.com. Avec `window.BOUCLE_APP`, mode appli : pas de bouton fermer, caché hors des vidéos. |
-| `index.html`, `style.css` | La page d'installation. Elle assemble `logic.js` et `boucle.js` dans le favori. |
+| `index.html`, `app.js`, `app.css` | L'appli web : lecteur YouTube intégré (IFrame API), boucle, vitesse, notes, vidéos récentes. |
+| `manifest.webmanifest`, `sw.js`, `icon*` | Ce qui rend l'appli web installable (PWA) et la fait s'ouvrir hors ligne. |
+| `installer.html`, `style.css` | La page d'installation de l'appli Android et du favori. Elle assemble `logic.js` et `boucle.js` dans le favori. |
 | `android/` | L'appli Android : une WebView sur m.youtube.com qui charge `logic.js` et `boucle.js` (copiés à la construction). |
 | `tests/cas.js` | Les cas de test de `logic.js`, partagés par `tests.html` (navigateur) et `tests/run.js` (Node). |
 

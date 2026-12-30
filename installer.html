@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer Boucle Vidéo</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p><a href="./">← Retour à l'appli</a></p>
+  <h1>Installer Boucle Vidéo</h1>
+</header>
+
+<main>
+  <h2>L'appli sur l'écran d'accueil (jusqu'à x2)</h2>
+  <p>Boucle Vidéo s'installe comme une appli, sur tous les appareils, sans store.</p>
+  <ul>
+    <li class="only-ios">iPhone, iPad : ouvre <a href="./">l'appli</a> dans Safari, touche Partager (le carré avec une flèche), puis « Sur l'écran d'accueil ».</li>
+    <li class="only-android">Android : ouvre <a href="./">l'appli</a> dans Chrome ou Brave, menu ⋮, puis « Installer l'appli » ou « Ajouter à l'écran d'accueil ».</li>
+    <li class="only-other">Ordinateur : ouvre <a href="./">l'appli</a> dans Chrome, Edge ou Brave, puis clique sur l'icône d'installation dans la barre d'adresse.</li>
+  </ul>
+  <p>Le lecteur YouTube d'un site plafonne la vitesse à x2. Pour aller jusqu'à x8, il faut agir sur youtube.com lui-même : c'est ce que font l'appli Android et le favori ci-dessous.</p>
+
+  <h2 id="installer">Jusqu'à x8</h2>
+
+  <section id="install-android">
+    <h3>Sur Android (tablette ou téléphone) : l'appli</h3>
+    <p>L'appli ouvre YouTube avec le panneau déjà dedans : rien d'autre à installer.</p>
+    <p><a class="bookmarklet" href="https://github.com/monkrbor/boucle-video/releases/latest/download/BoucleVideo.apk">Télécharger l'appli (APK)</a></p>
+    <ol class="steps">
+      <li>Touche le bouton ci-dessus, puis ouvre le fichier téléchargé.</li>
+      <li>Android demande d'autoriser l'installation depuis ce navigateur : touche « Paramètres », active l'option, puis reviens en arrière.</li>
+      <li>Touche « Installer ». L'appli « Boucle Vidéo » apparaît avec tes autres applis.</li>
+    </ol>
+    <p>Pour ouvrir une vidéo de l'appli YouTube dans Boucle Vidéo : « Partager » sous la vidéo, puis « Boucle Vidéo ».</p>
+  </section>
+
+  <section id="install-touch">
+    <h3 class="only-ios">Sur iPhone et iPad : le favori, dans Safari</h3>
+    <h3 class="only-android">Sur Android sans l'appli : le favori</h3>
+    <p class="only-ios">Apple n'autorise pas d'appli hors de l'App Store : sur iPhone, le panneau passe par un favori. Fais ces étapes dans <strong>Safari</strong> (Brave sur iPhone ne lance pas les favoris de ce type).</p>
+    <ol class="steps">
+      <li><button type="button" class="copy" disabled>Copier le code</button> <span class="status" role="status"></span>
+        <textarea class="code-fallback" readonly hidden aria-label="Code du favori"></textarea></li>
+      <li class="only-android">Ajoute cette page aux favoris : touche l'étoile ☆ (dans la barre d'adresse ou dans le menu ⋮). Déjà dans tes favoris ? Passe à l'étape 3.</li>
+      <li class="only-ios">Ajoute cette page aux favoris : touche le bouton Partager (le carré avec une flèche), puis « Ajouter un signet ». Déjà dans tes favoris ? Passe à l'étape 3.</li>
+      <li class="only-android">Ouvre les favoris (menu ⋮ → Favoris). Touche ⋮ à côté de « Boucle Vidéo », puis « Modifier ».</li>
+      <li class="only-ios">Ouvre les signets (l'icône en forme de livre). Touche « Modifier », puis le signet « Boucle Vidéo ».</li>
+      <li>Nom : écris <code>boucle</code>. Adresse : efface tout, fais un appui long, puis « Coller ». L'adresse doit commencer par <code>javascript:</code>.</li>
+      <li>Enregistre (retour en arrière, ou « OK »).</li>
+    </ol>
+  </section>
+
+  <section id="install-desktop">
+    <h3>Sur ordinateur</h3>
+    <p>Affiche la barre des favoris (Ctrl+Maj+B), puis glisse ce bouton dedans.</p>
+    <p><a id="bookmarklet" class="bookmarklet" href="#">boucle</a></p>
+    <p class="only-other">Sur iPhone ou tablette : ouvre cette page sur l'appareil, les étapes s'adaptent à lui.</p>
+  </section>
+
+  <h2>Utiliser</h2>
+  <ol>
+    <li>Ouvre une vidéo sur youtube.com : dans l'appli Boucle Vidéo, ou dans le navigateur (pas dans l'appli YouTube).</li>
+    <li>Ouvre le panneau :
+      <ul>
+        <li>Ordinateur : clique sur le favori « boucle » dans la barre des favoris.</li>
+        <li class="only-android">Android avec l'appli : rien à faire, le panneau est là dès qu'une vidéo s'ouvre.</li>
+        <li class="only-android">Android avec le favori (Brave, Chrome) : touche la barre d'adresse, tape <code>boucle</code>, puis touche la suggestion avec l'étoile ☆. Ne touche pas Entrée : ça lancerait une recherche.</li>
+        <li class="only-ios">iPhone, iPad (Safari) : ouvre les signets (l'icône en forme de livre) et touche « boucle ».</li>
+      </ul></li>
+    <li>Le panneau est en bas de l'écran. – le réduit. Avec le favori, × le ferme (relancer le favori aussi).</li>
+  </ol>
+
+  <p>Sur ordinateur, ces raccourcis marchent aussi :</p>
+  <table>
+    <tr><th>Raccourci</th><th>Action</th></tr>
+    <tr><td>Ctrl+B</td><td>reculer de 5 s</td></tr>
+    <tr><td>Ctrl+L</td><td>boucle on/off</td></tr>
+    <tr><td>Ctrl+P</td><td>pause / lecture</td></tr>
+    <tr><td>Ctrl+U</td><td>accélérer</td></tr>
+    <tr><td>Ctrl+J</td><td>ralentir</td></tr>
+  </table>
+  <p>Tu peux aussi taper A et B à la main (45, 1:30 ou 1:02:30). Pour supprimer A ou B, vide le champ. Sans A ni B, la boucle porte sur toute la vidéo. A, B, la vitesse et les notes sont retenus pour chaque vidéo, dans chaque navigateur. Sur une nouvelle vidéo, la vitesse en cours est gardée.</p>
+</main>
+
+<footer>Boucle Vidéo · <a href="./">appli</a> · <a href="tests.html">tests</a> · <a href="https://github.com/monkrbor/boucle-video">code</a></footer>
+
+<script>
+// Le favori = logic.js + boucle.js, encodés dans une adresse « javascript: ».
+const link = document.getElementById('bookmarklet');
+const copyButton = document.querySelector('.copy');
+const status = document.querySelector('.status');
+const fallback = document.querySelector('.code-fallback');
+let code = null;
+
+// iPhone/iPad (un iPad récent se présente comme un Mac tactile) ou Android : on n'affiche que les étapes de l'appareil.
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+if (ios) document.documentElement.dataset.os = 'ios';
+else if (/Android/.test(navigator.userAgent)) document.documentElement.dataset.os = 'android';
+
+else document.documentElement.dataset.os = 'other'; // ordinateur : pas d'étapes tactiles, l'appareil mobile ouvrira la page lui-même
+
+// Les étapes de l'appareil passent en premier : appli (Android), favori (iPhone, tactile), favori (ordinateur).
+const order = { android: ['install-android', 'install-touch', 'install-desktop'], ios: ['install-touch', 'install-desktop', 'install-android'] }[document.documentElement.dataset.os]
+  || (matchMedia('(pointer: coarse)').matches ? ['install-touch', 'install-android', 'install-desktop'] : ['install-desktop', 'install-android', 'install-touch']);
+const title = document.getElementById('installer');
+order.reverse().forEach((id) => title.after(document.getElementById(id)));
+
+Promise.all(['logic.js', 'boucle.js'].map((f) => fetch(f, { cache: 'no-cache' }).then((r) => {
+  if (!r.ok) throw new Error(f);
+  return r.text();
+})))
+  .then(([logic, boucle]) => {
+    code = 'javascript:' + encodeURIComponent('(() => {\n' + logic + '\n' + boucle + '\n})();');
+    link.href = code;
+    copyButton.disabled = false;
+  })
+  .catch(() => { status.textContent = 'Impossible de préparer le favori : ouvre cette page en ligne, pas comme fichier local.'; });
+
+link.addEventListener('click', (e) => {
+  e.preventDefault(); // un clic ici lancerait le panneau sur cette page
+  status.textContent = 'Glisse le bouton dans la barre des favoris au lieu de cliquer dessus.';
+});
+
+// Si le presse-papiers est refusé : le code s'affiche, tout sélectionné, pour une copie à la main.
+function showFallback() {
+  fallback.value = code;
+  fallback.hidden = false;
+  fallback.focus();
+  fallback.select();
+  status.textContent = 'Copie automatique refusée : fais un appui long dans le cadre, « Tout sélectionner », puis « Copier ».';
+}
+
+copyButton.addEventListener('click', () => {
+  if (!code) return;
+  if (!navigator.clipboard) return showFallback();
+  navigator.clipboard.writeText(code)
+    .then(() => { status.textContent = 'Code copié ✓ Passe à l\'étape 2.'; })
+    .catch(showFallback);
+});
+</script>
+</body>
+</html>

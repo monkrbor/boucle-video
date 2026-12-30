@@ -16,7 +16,7 @@ function eq(obtenu, attendu) {
 }
 
 test('syntaxe des fichiers .js', () => {
-  for (const f of ['logic.js', 'boucle.js', 'tests/cas.js'])
+  for (const f of ['logic.js', 'boucle.js', 'app.js', 'sw.js', 'tests/cas.js'])
     execFileSync(process.execPath, ['--check', path.join(ROOT, f)], { stdio: 'pipe' });
 });
 
