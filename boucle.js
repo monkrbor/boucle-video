@@ -271,7 +271,7 @@ function startBoucle(opt) {
     const keep = groups.some((g) => g.id === groupSelect.value) ? groupSelect.value : lastGroup;
     groupSelect.replaceChildren(
       ...groups.map((g) => el('option', { value: g.id, textContent: g.name })),
-      el('option', { value: '', textContent: '+ Nouveau groupe' }),
+      el('option', { value: '', textContent: '+ Nouveau dossier' }),
     );
     groupSelect.value = groups.some((g) => g.id === keep) ? keep : groups.length ? groups[groups.length - 1].id : '';
     groupName.hidden = groupSelect.value !== '';
@@ -279,16 +279,16 @@ function startBoucle(opt) {
     const group = groups.find((g) => g.id === openGroup);
     if (!group) openGroup = null;
     groupHead.replaceChildren(...(group ? [
-      button('← Retour', () => { openGroup = null; renderGroups(); }, 'Retour aux groupes'),
+      button('← Retour', () => { openGroup = null; renderGroups(); }, 'Retour aux dossiers'),
       el('strong', { className: 'bv-grow', textContent: group.name }),
-      confirmButton('Supprimer', 'Supprimer le groupe ' + group.name, () => {
+      confirmButton('Supprimer', 'Supprimer le dossier ' + group.name, () => {
         groups = groups.filter((g) => g !== group);
         openGroup = null;
         saveGroups();
       }),
     ] : [
-      el('strong', { className: 'bv-grow', textContent: 'Groupes' }),
-      button('+ Groupe', () => { newGroupForm.hidden = !newGroupForm.hidden; if (!newGroupForm.hidden) newGroupInput.focus(); }, 'Créer un groupe'),
+      el('strong', { className: 'bv-grow', textContent: 'Dossiers' }),
+      button('+ Dossier', () => { newGroupForm.hidden = !newGroupForm.hidden; if (!newGroupForm.hidden) newGroupInput.focus(); }, 'Créer un dossier'),
     ]));
     newGroupForm.hidden = newGroupForm.hidden || !!group;
 
@@ -306,14 +306,14 @@ function startBoucle(opt) {
           group.items = group.items.filter((x) => x !== item);
           saveGroups();
         }),
-      ])) : [el('p', { className: 'bv-muted', textContent: 'Aucune boucle dans ce groupe.' })])
-      : (groups.length ? groups.map((g) => el('button', { type: 'button', className: 'bv-folder', onclick: () => { openGroup = g.id; renderGroups(); }, ariaLabel: 'Ouvrir le groupe ' + g.name }, [
+      ])) : [el('p', { className: 'bv-muted', textContent: 'Aucune boucle dans ce dossier.' })])
+      : (groups.length ? groups.map((g) => el('button', { type: 'button', className: 'bv-folder', onclick: () => { openGroup = g.id; renderGroups(); }, ariaLabel: 'Ouvrir le dossier ' + g.name }, [
         el('span', { className: 'bv-folder-icon', textContent: (g.name.trim()[0] || '?').toUpperCase() }),
         el('span', { className: 'bv-item-text' }, [
           el('span', { className: 'bv-item-title', textContent: g.name }),
           el('span', { className: 'bv-muted', textContent: plural(g.items.length, 'boucle') }),
         ]),
-      ])) : [el('p', { className: 'bv-muted', textContent: 'Aucun groupe pour l\'instant. Pose A et B, puis « Enregistrer ».' })])));
+      ])) : [el('p', { className: 'bv-muted', textContent: 'Aucun dossier pour l\'instant. Pose A et B, puis « Enregistrer ».' })])));
   }
 
   function toggleBox(box, toggle, open) {
@@ -372,12 +372,12 @@ function startBoucle(opt) {
   }
 
   const notesButton = button('Notes', () => toggleBox(notesBox, notesButton), 'Notes');
-  const groupsButton = button('Groupes', () => toggleBox(groupBox, groupsButton), 'Groupes de favoris');
+  const groupsButton = button('Dossiers', () => toggleBox(groupBox, groupsButton), 'Dossiers de boucles');
   const nameInput = el('input', { className: 'bv-grow', placeholder: 'Nom de la boucle', ariaLabel: 'Nom de la boucle', oninput: () => { nameEdited = true; } });
   const currentLabel = el('span', { className: 'bv-muted' });
-  const groupSelect = el('select', { ariaLabel: 'Groupe', onchange: () => { groupName.hidden = groupSelect.value !== ''; } });
-  const groupName = el('input', { placeholder: 'Nom du nouveau groupe', ariaLabel: 'Nom du nouveau groupe' });
-  const saveButton = el('button', { type: 'button', className: 'bv-primary', textContent: 'Enregistrer', onclick: saveLoop, ariaLabel: 'Enregistrer la boucle dans le groupe' });
+  const groupSelect = el('select', { ariaLabel: 'Dossier', onchange: () => { groupName.hidden = groupSelect.value !== ''; } });
+  const groupName = el('input', { placeholder: 'Nom du nouveau dossier', ariaLabel: 'Nom du nouveau dossier' });
+  const saveButton = el('button', { type: 'button', className: 'bv-primary', textContent: 'Enregistrer', onclick: saveLoop, ariaLabel: 'Enregistrer la boucle dans le dossier' });
   const saveForm = el('div', { className: 'bv-card' }, [
     el('span', { className: 'bv-label', textContent: 'Boucle actuelle' }),
     el('div', { className: 'bv-row' }, [nameInput, saveButton]),
@@ -385,9 +385,9 @@ function startBoucle(opt) {
     el('div', { className: 'bv-row' }, [el('span', { className: 'bv-muted', textContent: 'Dans' }), groupSelect, groupName]),
   ]);
   const groupHead = el('div', { className: 'bv-row bv-group-head' });
-  const newGroupInput = el('input', { className: 'bv-grow', placeholder: 'Nom du groupe', ariaLabel: 'Nom du groupe à créer' });
+  const newGroupInput = el('input', { className: 'bv-grow', placeholder: 'Nom du dossier', ariaLabel: 'Nom du dossier à créer' });
   newGroupInput.onkeydown = (e) => { if (e.key === 'Enter') createGroup(); };
-  const newGroupForm = el('div', { className: 'bv-row', hidden: true }, [newGroupInput, button('Créer', createGroup, 'Créer le groupe')]);
+  const newGroupForm = el('div', { className: 'bv-row', hidden: true }, [newGroupInput, button('Créer', createGroup, 'Créer le dossier')]);
   const groupList = el('div', { className: 'bv-group-list' });
   const groupBox = el('div', { className: 'bv-groups', hidden: true }, [saveForm, el('div', { className: 'bv-card' }, [groupHead, newGroupForm, groupList])]);
   const notesBox = el('div', { className: 'bv-notes', hidden: true }, [notes, button('Insérer le temps', () => insertTime())]);

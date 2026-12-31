@@ -33,10 +33,10 @@ Deux façons de s'en servir :
 - **Barre A–B.** Fais glisser les deux curseurs sur la durée de la vidéo, ou pose A et B au moment voulu, ou tape les temps.
 - **Lecture** : aller à A, −5 s, Lecture / Pause, +5 s.
 - **Vitesse au centième.** −− et ++ changent de 0,10, − et + de 0,05. Tu peux aussi taper la vitesse (`1,35`). De x0,25 à x8 (x2 dans l'appli web).
-- **Groupes de boucles.** « Boucle actuelle » : donne-lui un nom, choisis un groupe, « Enregistrer ». Chaque groupe garde ses boucles (vidéo, A, B, vitesse) ; touche-en une pour la rejouer, même depuis une autre vidéo.
+- **Dossiers de boucles.** « Boucle actuelle » : donne-lui un nom, choisis un dossier, « Enregistrer ». Chaque dossier garde ses boucles (vidéo, A, B, vitesse) ; touche-en une pour la rejouer, même depuis une autre vidéo.
 - **Compteur de répétitions.** Affiche combien de fois le passage a recommencé. Il repart de zéro quand tu relances la boucle, changes A ou B, ou changes de vidéo.
 - **Notes.** Une zone de notes par vidéo (bouton « Notes »), avec « Insérer le temps » pour noter le moment exact.
-- **Tout est retenu.** A, B, la vitesse, les notes et les groupes sont gardés sur l'appareil. L'appli web garde aussi la liste des vidéos récentes. Chaque version garde ses propres groupes : ceux de l'appli web ne se voient pas dans l'appli Android ou le favori, et inversement.
+- **Tout est retenu.** A, B, la vitesse, les notes et les dossiers sont gardés sur l'appareil. L'appli web garde aussi la liste des vidéos récentes. Chaque version garde ses propres dossiers : ceux de l'appli web ne se voient pas dans l'appli Android ou le favori, et inversement.
 - **Partage.** Depuis l'appli YouTube, « Partager » vers Boucle Vidéo ouvre la vidéo (appli Android, ou appli web installée sur Android).
 - **Raccourcis clavier** (ordinateur) : Ctrl+B recule de 5 s, Ctrl+L boucle, Ctrl+P pause, Ctrl+U plus vite (+0,05), Ctrl+J moins vite (−0,05).
 
@@ -75,7 +75,7 @@ Ouvre la page d'installation, affiche la barre des favoris (Ctrl+Maj+B) et gliss
 
 1. Ouvre une vidéo : colle son lien dans l'appli web, ouvre-la dans l'appli Android, ou va sur youtube.com et lance le favori **boucle**.
 2. Pose A et B (ou fais glisser la barre), active la boucle, règle la vitesse. Avec l'appli Android et le favori, le panneau est en bas de l'écran.
-3. Pour garder la boucle : « Groupes », un nom, un groupe, « Enregistrer ».
+3. Pour garder la boucle : « Dossiers », un nom, un dossier, « Enregistrer ».
 4. A et B se tapent aussi à la main : `45`, `1:30` ou `1:02:30`. Pour effacer A ou B, vide le champ.
 
 ## Problèmes fréquents
@@ -102,7 +102,7 @@ JavaScript vanilla, sans dépendance ni serveur. Le site est servi par GitHub Pa
 
 | Fichier | Rôle |
 |---|---|
-| `logic.js` | Logique pure : vitesses, boucle A/B, temps h:mm:ss, ID YouTube, lecture des groupes. |
+| `logic.js` | Logique pure : vitesses, boucle A/B, temps h:mm:ss, ID YouTube, lecture des dossiers. |
 | `boucle.js` | Le panneau, le même partout : ajouté à youtube.com par le favori et l'appli Android (`window.BOUCLE_APP` : pas de bouton fermer), et intégré à l'appli web (`window.BOUCLE_WEB`, `startBoucle()`). |
 | `index.html`, `app.js`, `app.css` | L'appli web : lecteur YouTube intégré (IFrame API) présenté au panneau comme une vidéo, vidéos récentes. |
 | `manifest.webmanifest`, `sw.js`, `icon*` | Ce qui rend l'appli web installable (PWA) et la fait s'ouvrir hors ligne. |
