@@ -1,6 +1,6 @@
 // Service worker : l'appli s'ouvre même sans réseau (la vidéo, elle, demande internet).
 // Réseau d'abord pour recevoir les mises à jour, sinon la copie en cache.
-const CACHE = 'boucle-v1';
+const CACHE = 'boucle-v2';
 const FILES = ['./', './index.html', './app.js', './app.css', './logic.js', './style.css', './manifest.webmanifest',
   './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png', './installer.html', './boucle.js'];
 

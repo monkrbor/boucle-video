@@ -29,52 +29,31 @@
   </form>
   <p id="open-error" class="error" role="alert" hidden>Ce lien n'est pas une vidéo YouTube.</p>
 
+  <section id="welcome" class="welcome">
+    <p>Colle le lien d'une vidéo YouTube : pose A et B, active la boucle, règle la vitesse et prends des notes. Enregistre tes boucles dans des groupes pour les retrouver. Tout est gardé sur cet appareil.</p>
+    <p>Sur téléphone, partage une vidéo depuis l'appli YouTube vers Boucle Vidéo, ou colle son lien ici.</p>
+  </section>
+
   <section id="player-zone" hidden>
     <div class="frame"><div id="player"></div></div>
     <h1 id="title" class="title"></h1>
-
-    <div class="controls" role="group" aria-label="Boucle">
-      <div class="row">
-        <span class="pair"><button type="button" id="set-a">Poser A</button><input id="time-a" class="time" placeholder="m:ss" aria-label="Temps A"></span>
-        <span class="pair"><button type="button" id="set-b">Poser B</button><input id="time-b" class="time" placeholder="m:ss" aria-label="Temps B"></span>
-      </div>
-      <p id="warning" class="error" role="status"></p>
-      <div class="row">
-        <button type="button" id="loop" aria-pressed="false">Boucle off</button>
-        <button type="button" id="back" aria-label="Reculer de 5 secondes">−5 s</button>
-        <button type="button" id="play">Lecture</button>
-        <span class="speed">
-          <button type="button" id="slower" aria-label="Ralentir">−</button>
-          <output id="speed">x1</output>
-          <button type="button" id="faster" aria-label="Accélérer">+</button>
-        </span>
-      </div>
-      <output id="count" class="count" hidden></output>
-      <p class="hint">Jusqu'à x2 ici : c'est la limite du lecteur YouTube sur un site. Pour aller jusqu'à x8 : <a href="installer.html">appli Android ou favori</a>.</p>
-    </div>
-
-    <div class="notes">
-      <label for="notes">Notes</label>
-      <textarea id="notes" rows="4" placeholder="Gardées pour cette vidéo"></textarea>
-      <button type="button" id="stamp">Insérer le temps</button>
-    </div>
-    <p class="hint keys">Raccourcis : Ctrl+B −5 s · Ctrl+L boucle · Ctrl+P pause · Ctrl+U plus vite · Ctrl+J moins vite (quand la vidéo n'a pas le focus).</p>
+    <p class="hint">Jusqu'à x2 ici : c'est la limite du lecteur YouTube sur un site. Pour aller jusqu'à x8 : <a href="installer.html">appli Android ou favori</a>.</p>
   </section>
+
+  <div id="panel-mount"></div>
 
   <section id="recent-zone" hidden>
     <h2>Vidéos récentes</h2>
     <ul id="recent" class="recent"></ul>
   </section>
 
-  <section id="welcome" class="welcome">
-    <p>Colle le lien d'une vidéo YouTube : pose A et B, active la boucle, change la vitesse et prends des notes. Tout est gardé pour chaque vidéo, sur cet appareil.</p>
-    <p>Sur téléphone, partage une vidéo depuis l'appli YouTube vers Boucle Vidéo, ou colle son lien ici.</p>
-  </section>
 </main>
 
 <footer>Boucle Vidéo · <a href="installer.html">installer</a> · <a href="tests.html">tests</a> · <a href="https://github.com/monkrbor/boucle-video">code</a></footer>
 
+<script>window.BOUCLE_WEB = true;</script>
 <script src="logic.js"></script>
+<script src="boucle.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,24 +1,67 @@
 // Logique pure, sans DOM ni lecteur : testée par tests.html.
 
-// 0.25 → 2 par pas de 0.25, puis 2.5 → 8 par pas de 0.5.
-function buildSpeeds() {
-  const speeds = [];
-  for (let v = 0.25; v <= 2; v += 0.25) speeds.push(v);
-  for (let v = 2.5; v <= 8; v += 0.5) speeds.push(v);
-  return speeds;
-}
-
-const SPEEDS = buildSpeeds();
+// Vitesse réglable de x0.25 à x8, au centième près (boutons de 0,05 et 0,10).
+const MIN_SPEED = 0.25;
+const MAX_SPEED = 8;
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
 
-// direction : +1 (plus vite) ou -1 (plus lent). Une vitesse inconnue repart de x1.
-function stepSpeed(current, direction) {
-  let i = SPEEDS.indexOf(current);
-  if (i < 0) i = SPEEDS.indexOf(1);
-  return SPEEDS[clamp(i + direction, 0, SPEEDS.length - 1)];
+// Arrondi au centième : 1 + 0,05 + 0,05 donne 1.1, pas 1.1000000000000003.
+const round2 = (n) => Math.round(n * 100) / 100;
+
+function isSpeed(value) {
+  return typeof value === 'number' && value >= MIN_SPEED && value <= MAX_SPEED;
+}
+
+// delta : +0.05, −0.10… ; max : la vitesse la plus haute que le lecteur accepte.
+function nudgeSpeed(speed, delta, max) {
+  return clamp(round2((isSpeed(speed) ? speed : 1) + delta), MIN_SPEED, max || MAX_SPEED);
+}
+
+// "1.5", "1,5", "x1.5" → 1.5 ; null si ce n'est pas une vitesse permise.
+function parseSpeed(text) {
+  const m = /^x?\s*(\d+(?:[.,]\d+)?)$/i.exec(String(text).trim());
+  const speed = m && round2(Number(m[1].replace(',', '.')));
+  return isSpeed(speed) ? speed : null;
+}
+
+// À la française : x1,25.
+function formatSpeed(speed) {
+  return 'x' + String(round2(speed)).replace('.', ',');
+}
+
+// Groupes de favoris (localStorage, clé boucle:groupes) :
+// [{ id, name, items: [{ id, video, title, note, a, b, speed }] }]. Tout ce qui est abîmé est écarté.
+function readGroups(json) {
+  let data;
+  try {
+    data = JSON.parse(json);
+  } catch {
+    return [];
+  }
+  const text = (v) => (typeof v === 'string' ? v : '');
+  const time = (v) => (typeof v === 'number' && v >= 0 ? v : null);
+  return (Array.isArray(data) ? data : []).filter((g) => g && text(g.id) && text(g.name)).map((g) => ({
+    id: g.id,
+    name: g.name,
+    items: (Array.isArray(g.items) ? g.items : []).filter((i) => i && text(i.id) && /^[\w-]{11}$/.test(i.video)).map((i) => ({
+      id: i.id, video: i.video, title: text(i.title), note: text(i.note), a: time(i.a), b: time(i.b), speed: isSpeed(i.speed) ? i.speed : 1,
+    })),
+  }));
+}
+
+// Identifiant court, assez unique pour les groupes et favoris d'un appareil.
+function newId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+// « 00:10 → 00:12 · x1.5 » ; sans A ni B : toute la vidéo.
+function loopLabel(item) {
+  const range = item.a == null && item.b == null ? 'Vidéo entière'
+    : (item.a == null ? 'début' : formatTime(item.a)) + ' → ' + (item.b == null ? 'fin' : formatTime(item.b));
+  return range + ' · ' + formatSpeed(item.speed);
 }
 
 // Renvoie le temps où revenir (A), ou null s'il n'y a rien à faire.

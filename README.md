@@ -24,18 +24,21 @@ Deux façons de s'en servir :
 
 | | Appli web | Appli Android, favori |
 |---|---|---|
-| Où | [monkrbor.github.io/boucle-video](https://monkrbor.github.io/boucle-video/), installable sur l'écran d'accueil | sur youtube.com, avec un panneau ajouté |
+| Où | [monkrbor.github.io/boucle-video](https://monkrbor.github.io/boucle-video/), installable sur l'écran d'accueil | sur youtube.com, avec le même panneau |
 | Vitesse | x0.25 à x2 | x0.25 à x8 |
 | Appareils | tous | Android (appli), iPhone et ordinateur (favori) |
 
 - **Boucle A/B.** « Poser A », « Poser B », puis « Boucle » : le passage se répète. Sans A ni B, toute la vidéo tourne en boucle.
-- **Vitesse de x0.25 à x8.** Par pas de 0.25 jusqu'à x2, puis de 0.5 jusqu'à x8.
+- **Le même panneau partout** : appli web, appli Android et favori ont exactement les mêmes boutons.
+- **Barre A–B.** Fais glisser les deux curseurs sur la durée de la vidéo, ou pose A et B au moment voulu, ou tape les temps.
+- **Lecture** : aller à A, −5 s, Lecture / Pause, +5 s.
+- **Vitesse au centième.** −− et ++ changent de 0,10, − et + de 0,05. Tu peux aussi taper la vitesse (`1,35`). De x0,25 à x8 (x2 dans l'appli web).
+- **Groupes de boucles.** « Boucle actuelle » : donne-lui un nom, choisis un groupe, « Enregistrer ». Chaque groupe garde ses boucles (vidéo, A, B, vitesse) ; touche-en une pour la rejouer, même depuis une autre vidéo.
 - **Compteur de répétitions.** Affiche combien de fois le passage a recommencé. Il repart de zéro quand tu relances la boucle, changes A ou B, ou changes de vidéo.
-- **Notes.** Une zone de notes par vidéo, avec « Insérer le temps » pour noter le moment exact.
-- **Tout est retenu.** A, B, la vitesse et les notes sont gardés pour chaque vidéo, sur l'appareil. L'appli web garde aussi la liste des vidéos récentes.
+- **Notes.** Une zone de notes par vidéo (bouton « Notes »), avec « Insérer le temps » pour noter le moment exact.
+- **Tout est retenu.** A, B, la vitesse, les notes et les groupes sont gardés sur l'appareil. L'appli web garde aussi la liste des vidéos récentes. Chaque version garde ses propres groupes : ceux de l'appli web ne se voient pas dans l'appli Android ou le favori, et inversement.
 - **Partage.** Depuis l'appli YouTube, « Partager » vers Boucle Vidéo ouvre la vidéo (appli Android, ou appli web installée sur Android).
-- **Raccourcis clavier** (ordinateur) : Ctrl+B recule de 5 s, Ctrl+L boucle, Ctrl+P pause, Ctrl+U plus vite, Ctrl+J moins vite.
-- **Boutons tactiles** sur tablette et téléphone : −5 s, Pause / Lecture, réduire le panneau.
+- **Raccourcis clavier** (ordinateur) : Ctrl+B recule de 5 s, Ctrl+L boucle, Ctrl+P pause, Ctrl+U plus vite (+0,05), Ctrl+J moins vite (−0,05).
 
 ## Installer
 
@@ -71,13 +74,15 @@ Ouvre la page d'installation, affiche la barre des favoris (Ctrl+Maj+B) et gliss
 ## Utiliser
 
 1. Ouvre une vidéo : colle son lien dans l'appli web, ouvre-la dans l'appli Android, ou va sur youtube.com et lance le favori **boucle**.
-2. Pose A et B, active la boucle, règle la vitesse. Avec l'appli Android et le favori, les boutons sont dans un panneau en bas de l'écran.
-3. A et B se tapent aussi à la main : `45`, `1:30` ou `1:02:30`. Pour effacer A ou B, vide le champ.
+2. Pose A et B (ou fais glisser la barre), active la boucle, règle la vitesse. Avec l'appli Android et le favori, le panneau est en bas de l'écran.
+3. Pour garder la boucle : « Groupes », un nom, un groupe, « Enregistrer ».
+4. A et B se tapent aussi à la main : `45`, `1:30` ou `1:02:30`. Pour effacer A ou B, vide le champ.
 
 ## Problèmes fréquents
 
 - **Pas de son au-delà de x4 environ.** C'est le navigateur qui coupe le son à ces vitesses. La vidéo continue.
-- **L'appli web s'arrête à x2.** C'est la limite du lecteur YouTube intégrable. Pour plus, utilise l'appli Android ou le favori.
+- **L'appli web s'arrête à x2.** C'est la limite du lecteur YouTube intégrable. Pour plus, utilise l'appli Android ou le favori. Si le lecteur arrondit une vitesse fine (x1,05), le panneau l'indique.
+- **Le favori se ferme quand tu ouvres une boucle d'une autre vidéo.** La page change : relance le favori, la boucle s'applique toute seule. L'appli Android le fait sans rien toucher.
 - **Le menu de vitesse de YouTube ne change rien** (appli Android, favori). Tant que le panneau est ouvert, c'est lui qui décide de la vitesse.
 - **Le favori ne fait rien sur iPhone.** Utilise Safari, pas Brave ni Chrome.
 - **Sur Android, le favori lance une recherche.** Tape `boucle` dans la barre d'adresse et touche la suggestion avec l'étoile, pas Entrée. Ou installe l'appli.
@@ -97,9 +102,9 @@ JavaScript vanilla, sans dépendance ni serveur. Le site est servi par GitHub Pa
 
 | Fichier | Rôle |
 |---|---|
-| `logic.js` | Logique pure : vitesses, boucle A/B, temps h:mm:ss, ID YouTube. |
-| `boucle.js` | Le panneau ajouté à youtube.com. Avec `window.BOUCLE_APP`, mode appli : pas de bouton fermer, caché hors des vidéos. |
-| `index.html`, `app.js`, `app.css` | L'appli web : lecteur YouTube intégré (IFrame API), boucle, vitesse, notes, vidéos récentes. |
+| `logic.js` | Logique pure : vitesses, boucle A/B, temps h:mm:ss, ID YouTube, lecture des groupes. |
+| `boucle.js` | Le panneau, le même partout : ajouté à youtube.com par le favori et l'appli Android (`window.BOUCLE_APP` : pas de bouton fermer), et intégré à l'appli web (`window.BOUCLE_WEB`, `startBoucle()`). |
+| `index.html`, `app.js`, `app.css` | L'appli web : lecteur YouTube intégré (IFrame API) présenté au panneau comme une vidéo, vidéos récentes. |
 | `manifest.webmanifest`, `sw.js`, `icon*` | Ce qui rend l'appli web installable (PWA) et la fait s'ouvrir hors ligne. |
 | `installer.html`, `style.css` | La page d'installation de l'appli Android et du favori. Elle assemble `logic.js` et `boucle.js` dans le favori. |
 | `android/` | L'appli Android : une WebView sur m.youtube.com qui charge `logic.js` et `boucle.js` (copiés à la construction). |

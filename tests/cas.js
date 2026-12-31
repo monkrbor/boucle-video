@@ -1,28 +1,54 @@
 // Les cas de test de logic.js, partagés par tests.html (navigateur) et tests/run.js (Node, GitHub Actions).
 // test(nom, fn) lance un cas ; eq(obtenu, attendu) compare en JSON.
 function lancerTests(test, eq) {
-  test('liste des vitesses', () => eq(SPEEDS, [
-    0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2,
-    2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8,
-  ]));
-
   test('clamp', () => {
     eq(clamp(5, 0, 2), 2);
     eq(clamp(-1, 0, 2), 0);
     eq(clamp(1, 0, 2), 1);
   });
 
-  test('vitesse suivante / précédente', () => {
-    eq(stepSpeed(1, 1), 1.25);
-    eq(stepSpeed(1, -1), 0.75);
-    eq(stepSpeed(2, 1), 2.5);
-    eq(stepSpeed(2.5, -1), 2);
+  test('vitesse : pas de 0,05 et 0,10', () => {
+    eq(nudgeSpeed(1, 0.05), 1.05);
+    eq(nudgeSpeed(1.05, 0.05), 1.1); // pas 1.1000000000000001
+    eq(nudgeSpeed(1, -0.1), 0.9);
+    eq(nudgeSpeed(0.3, -0.1), 0.25);
+    eq(nudgeSpeed(7.95, 0.1), 8);
+    eq(nudgeSpeed(1.95, 0.1, 2), 2); // lecteur limité à x2
+    eq(nudgeSpeed(42, 0.05), 1.05); // valeur inconnue : repart de x1
   });
 
-  test('vitesse bornée au min et au max', () => {
-    eq(stepSpeed(8, 1), 8);
-    eq(stepSpeed(0.25, -1), 0.25);
-    eq(stepSpeed(42, 1), 1.25); // valeur inconnue : repart de x1
+  test('vitesse tapée à la main', () => {
+    eq(parseSpeed('1,5'), 1.5);
+    eq(parseSpeed('x2.25'), 2.25);
+    eq(parseSpeed(' 4 '), 4);
+    eq(parseSpeed('9'), null);
+    eq(parseSpeed('0.1'), null);
+    eq(parseSpeed('vite'), null);
+    eq(formatSpeed(1.1), 'x1,1');
+    eq(formatSpeed(2), 'x2');
+  });
+
+  test('groupes : lecture et nettoyage', () => {
+    eq(readGroups('pas du json'), []);
+    eq(readGroups('{"a":1}'), []);
+    const g = readGroups(JSON.stringify([
+      { id: 'g1', name: 'Solo', items: [
+        { id: 'i1', video: 'dQw4w9WgXcQ', title: 'T', note: 'refrain', a: 10, b: 12, speed: 1.5 },
+        { id: 'i2', video: 'pas-un-id', a: 1 },
+        { id: 'i3', video: 'abcdefghijk', a: -3, speed: 99 },
+      ] },
+      { id: 'g2' },
+    ]));
+    eq(g, [{ id: 'g1', name: 'Solo', items: [
+      { id: 'i1', video: 'dQw4w9WgXcQ', title: 'T', note: 'refrain', a: 10, b: 12, speed: 1.5 },
+      { id: 'i3', video: 'abcdefghijk', title: '', note: '', a: null, b: null, speed: 1 },
+    ] }]);
+  });
+
+  test('libellé d\'une boucle enregistrée', () => {
+    eq(loopLabel({ a: 10, b: 72, speed: 0.75 }), '00:10 → 01:12 · x0,75');
+    eq(loopLabel({ a: null, b: 30, speed: 1 }), 'début → 00:30 · x1');
+    eq(loopLabel({ a: null, b: null, speed: 2 }), 'Vidéo entière · x2');
   });
 
   test('boucle A/B', () => {
